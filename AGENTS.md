@@ -159,6 +159,11 @@ Newest first. Format:
 - Notes / gotchas:
 ```
 
+### 2026-12-01 — Website: Android beta signup section (#126)
+- What changed: new "Android beta" section and nav link on the landing page. The email form opens a prefilled mail to the CivicNet inbox so Gmail addresses can be added to the Play closed-test tester list.
+- Key files: `website/index.html`.
+- Notes / gotchas: no backend; signup relies on the visitor sending the mail. Swap the mailto for a Google Form if volume grows. Static page, so no tests added.
+
 ### 2026-11-28 — TestFlight builds can include SOS (#124)
 - What changed: the TestFlight workflow has a new manual-run checkbox `sos_enabled` (default off). The build job writes `SOS_ENABLED=<value>` into the generated `.env`, so a build includes the SOS button only when the box is ticked. Local builds still use the `SOS_ENABLED` line in your own `.env`.
 - Key files: `.github/workflows/testflight.yml`.
