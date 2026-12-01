@@ -382,7 +382,22 @@
         .screen .mask { position: absolute; left: 0; right: 0; top: 85.2%; height: 3.8%; background: #fff; }
         .phone-fig figcaption { text-align: center; color: var(--ink-soft); font-size: .9375rem; max-width: 26ch; margin: 22px auto 0; }
 
+        /* Android beta signup */
+        .android-beta { background: var(--mist); }
+        .android-beta .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
+        .beta-steps { margin: 20px 0 0 1.25rem; color: var(--ink-soft); }
+        .beta-steps li { margin-bottom: 6px; }
+        .beta-form label { display: block; font-weight: 600; margin-bottom: 8px; }
+        .beta-form input[type="email"] {
+            width: 100%; font: inherit; font-size: 1.0625rem; padding: 14px 16px; border-radius: 14px;
+            border: 1.5px solid var(--line); background: var(--paper); color: var(--ink);
+        }
+        .beta-form input[type="email"]::placeholder { color: var(--ink-soft); opacity: .8; }
+        .beta-form button.btn { border: 0; cursor: pointer; font-family: inherit; margin-top: 16px; }
+        .beta-note { margin-top: 14px; color: var(--ink-soft); font-size: .9375rem; }
+
         @media (max-width: 880px) {
+            .android-beta .wrap { grid-template-columns: 1fr; gap: 40px; }
             .hero .wrap, .how .wrap, .pro .wrap, .safety .wrap, .demo .wrap, .faq .wrap { grid-template-columns: 1fr; gap: 40px; }
             .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; padding: 0 24px 12px; margin: 40px -24px 0; }
             .phone-fig, .phone-fig:nth-child(odd) { flex: 0 0 70%; scroll-snap-align: center; padding-top: 0; }
@@ -412,6 +427,7 @@
                 <a href="#pro">CivicNet Pro</a>
                 <a href="#safety">Safety</a>
                 <a href="#faq">FAQ</a>
+                <a href="#android-beta">Android beta</a>
                 <button class="theme-toggle" type="button" aria-label="Switch color theme">
                     <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a.6.6 0 0 0-.8-.7A10 10 0 1 0 21.7 15.3a.6.6 0 0 0-.7-.8Z"/></svg>
                     <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g></svg>
@@ -615,6 +631,29 @@
             </div>
         </section>
 
+        <section class="android-beta" id="android-beta">
+            <div class="wrap">
+                <div>
+                    <h2>Android beta: help us test</h2>
+                    <p class="section-intro">CivicNet is coming to Google Play. Join the closed beta and try it early.</p>
+                    <ol class="beta-steps">
+                        <li>Enter the Gmail address you use on your Android phone.</li>
+                        <li>We add you to the tester list and email you the opt-in link.</li>
+                        <li>Install the app from Google Play and keep it for 14 days.</li>
+                    </ol>
+                </div>
+                <div>
+                    <form class="beta-form" id="beta-form" autocomplete="on">
+                        <label for="beta-email">Your Gmail address</label>
+                        <input id="beta-email" name="email" type="email" required inputmode="email"
+                            autocomplete="email" placeholder="you@gmail.com" />
+                        <button class="btn btn-lg" type="submit">Join the Android beta</button>
+                        <p class="beta-note" id="beta-note" aria-live="polite">We use your address only to add you to the Google Play tester list.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
         <section class="cta">
             <div class="wrap">
                 <h2>Your neighbors are already nearby.</h2>
@@ -813,6 +852,21 @@
                     list.classList.add('in');
                 }
             }
+        })();
+    </script>
+    <script>
+        (function () {
+            var form = document.getElementById('beta-form');
+            if (!form) return;
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var email = document.getElementById('beta-email').value.trim();
+                if (!email) return;
+                var subject = encodeURIComponent('Android beta signup');
+                var body = encodeURIComponent('Please add me to the CivicNet Android beta.\n\nMy Gmail address: ' + email);
+                document.getElementById('beta-note').textContent = 'Opening your email app. Press send to finish signing up.';
+                window.location.href = 'mailto:civicnet.app@gmail.com?subject=' + subject + '&body=' + body;
+            });
         })();
     </script>
 </body>
