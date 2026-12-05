@@ -581,6 +581,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
+  String get deleteRequestTitle => 'Delete this request?';
+
+  @override
+  String get deleteRequestMessage =>
+      'It will be removed for everyone, including anyone who offered to help. This cannot be undone.';
+
+  @override
   String get deleteAnnouncementTitle => 'Delete Announcement?';
 
   @override

@@ -1160,6 +1160,18 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete;
 
+  /// No description provided for @deleteRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this request?'**
+  String get deleteRequestTitle;
+
+  /// No description provided for @deleteRequestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed for everyone, including anyone who offered to help. This cannot be undone.'**
+  String get deleteRequestMessage;
+
   /// No description provided for @deleteAnnouncementTitle.
   ///
   /// In en, this message translates to:

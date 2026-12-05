@@ -585,6 +585,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get delete => 'हटाएं';
 
   @override
+  String get deleteRequestTitle => 'इस अनुरोध को हटाएं?';
+
+  @override
+  String get deleteRequestMessage =>
+      'यह सभी के लिए हट जाएगा, उन लोगों के लिए भी जिन्होंने मदद की पेशकश की थी। इसे वापस नहीं किया जा सकता।';
+
+  @override
   String get deleteAnnouncementTitle => 'घोषणा हटाएं?';
 
   @override

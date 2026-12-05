@@ -266,6 +266,8 @@
   "unverify": "Unverify",
   "verify": "Verify",
   "delete": "Delete",
+  "deleteRequestTitle": "Delete this request?",
+  "deleteRequestMessage": "It will be removed for everyone, including anyone who offered to help. This cannot be undone.",
   "deleteAnnouncementTitle": "Delete Announcement?",
   "deleteAnnouncementContent": "This action cannot be undone.",
   "announcementDeleted": "Announcement deleted",
