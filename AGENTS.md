@@ -159,6 +159,11 @@ Newest first. Format:
 - Notes / gotchas:
 ```
 
+### 2026-12-05 — Android: Play requirements (target API 36, no exact alarms) (#133)
+- What changed: `targetSdk` 35 -> 36; removed `SCHEDULE_EXACT_ALARM` and `USE_EXACT_ALARM` from the manifest; local notifications (delayed and the 11:00 daily check-in) now use `AndroidScheduleMode.inexactAllowWhileIdle` with no exact-then-inexact fallback; build number 51 -> 52 (`1.1.10+52`).
+- Key files: `android/app/build.gradle.kts`, `android/app/src/main/AndroidManifest.xml`, `lib/services/notification_service.dart`, `pubspec.yaml`.
+- Notes / gotchas: the daily check-in can now arrive a few minutes late, which is fine for a reminder. Google restricts exact-alarm permissions to alarm/calendar apps. Release signing needs `android/key.properties` (git-ignored) pointing at the upload keystore; without it the AAB is unsigned and Play rejects it. Play wants an AAB (`flutter build appbundle --release`), not an APK. Not run on an Android 16 device yet.
+
 ### 2026-12-05 — Website: fix link preview card (#131)
 - What changed: new 1200x630 `og-image.png` (app icon, name, tagline on the brand gradient). `og:image` now points at it with width, height and alt, `twitter:card` is `summary_large_image`, and `og:title` / `og:description` were reworded (the description mentions the Android beta).
 - Key files: `website/index.html`, `website/og-image.png`.

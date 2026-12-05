@@ -51,7 +51,7 @@ android {
     defaultConfig {
         applicationId = "com.sufyankamil.community_net"
         minSdk = flutter.minSdkVersion
-        targetSdk = 35
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         manifestPlaceholders["googleMapsApiKey"] = mapsApiKey
