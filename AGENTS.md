@@ -162,7 +162,7 @@ Newest first. Format:
 ### 2026-12-05 — Website: fix link preview card (#131)
 - What changed: new 1200x630 `og-image.png` (app icon, name, tagline on the brand gradient). `og:image` now points at it with width, height and alt, `twitter:card` is `summary_large_image`, and `og:title` / `og:description` were reworded (the description mentions the Android beta).
 - Key files: `website/index.html`, `website/og-image.png`.
-- Also: removed the "Messages are encrypted / Every conversation has its own key" item from the landing page safety list (no encryption claims on the site). `privacy.html` and `child-safety.html` still mention HTTPS/TLS in transit, left as is.
+- Also: on the landing page safety list, kept "Messages are encrypted" but replaced the "Every conversation has its own key" line with "Your chats stay between you and your helper." (no claims about how the keys work). `privacy.html` and `child-safety.html` still mention HTTPS/TLS in transit, left as is.
 - Notes / gotchas: the old square `og-icon.png` was letterboxed in wide cards (LinkedIn); it is kept in the folder but no longer referenced. Platforms cache previews, so re-scrape the link (LinkedIn Post Inspector) after deploying. The image was generated with a one-off Swift/AppKit script, not committed; recreate it from `app_icon.png` if the branding changes. Static page, so no tests added.
 
 ### 2026-12-05 — Android toolchain and Firebase upgrade (#129)
