@@ -223,7 +223,7 @@ class NotificationService {
       body: body,
       scheduledDate: tz.TZDateTime.now(tz.local).add(delay),
       notificationDetails: notificationDetails,
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       payload: payload,
     );
   }
@@ -253,36 +253,21 @@ class NotificationService {
     final scheduledTime = _nextInstanceOfTime(11, 00);
     logger.i('Attempting to schedule daily notification at $scheduledTime');
 
+    // Inexact on purpose: exact alarms need SCHEDULE_EXACT_ALARM /
+    // USE_EXACT_ALARM, which Google Play restricts to alarm/calendar apps.
     try {
-      // Try exact scheduling first (requires SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM)
       await flutterLocalNotificationsPlugin.zonedSchedule(
         id: id,
         title: title,
         body: body,
         scheduledDate: scheduledTime,
         notificationDetails: notificationDetails,
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         matchDateTimeComponents: DateTimeComponents.time,
       );
-      logger.i('✅ Daily check-in notification scheduled exactly at 11:00 AM');
+      logger.i('✅ Daily check-in notification scheduled (inexact) at ~11:00 AM');
     } catch (e) {
-      logger.w('Exact alarm failed ($e) — falling back to inexact scheduling');
-      try {
-        await flutterLocalNotificationsPlugin.zonedSchedule(
-          id: id,
-          title: title,
-          body: body,
-          scheduledDate: scheduledTime,
-          notificationDetails: notificationDetails,
-          androidScheduleMode: AndroidScheduleMode.inexact,
-          matchDateTimeComponents: DateTimeComponents.time,
-        );
-        logger.i(
-          '✅ Daily check-in notification scheduled (inexact) at ~11:00 PM',
-        );
-      } catch (e2) {
-        logger.e('❌ Failed to schedule daily notification: $e2');
-      }
+      logger.e('❌ Failed to schedule daily notification: $e');
     }
   }
 
