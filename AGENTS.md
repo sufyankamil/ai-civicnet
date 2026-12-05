@@ -159,6 +159,11 @@ Newest first. Format:
 - Notes / gotchas:
 ```
 
+### 2026-12-05 — Website: fix link preview card (#131)
+- What changed: new 1200x630 `og-image.png` (app icon, name, tagline on the brand gradient). `og:image` now points at it with width, height and alt, `twitter:card` is `summary_large_image`, and `og:title` / `og:description` were reworded (the description mentions the Android beta).
+- Key files: `website/index.html`, `website/og-image.png`.
+- Notes / gotchas: the old square `og-icon.png` was letterboxed in wide cards (LinkedIn); it is kept in the folder but no longer referenced. Platforms cache previews, so re-scrape the link (LinkedIn Post Inspector) after deploying. The image was generated with a one-off Swift/AppKit script, not committed; recreate it from `app_icon.png` if the branding changes. Static page, so no tests added.
+
 ### 2026-12-05 — Android toolchain and Firebase upgrade (#129)
 - What changed: Gradle 9.1.0, AGP 9.0.1, Kotlin 2.3.20 and newer Firebase Gradle plugins (perf 2.0.2, google-services 4.6.0, crashlytics 3.0.8). The app now uses AGP built-in Kotlin (removed `android.builtInKotlin=false`, `android.newDsl=false` and the `kotlin-android` plugin; Kotlin `jvmTarget` set to 11). `compileSdk` is forced to 36 on plugin subprojects. `firebase_core` 4.15.2, `firebase_messaging` 16.7.1, `firebase_crashlytics` 5.4.1, `firebase_performance` 0.11.7 (plus transitive packages). `startup_service.dart` hides `FirebaseService` from `firebase_core`, which now exports a class of that name.
 - Key files: `android/build.gradle.kts`, `android/settings.gradle.kts`, `android/app/build.gradle.kts`, `android/gradle.properties`, `android/gradle/wrapper/gradle-wrapper.properties`, `pubspec.lock`, `lib/services/startup_service.dart`, iOS `Package.resolved` files.
