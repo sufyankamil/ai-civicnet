@@ -17,9 +17,8 @@ import '../viewmodels/home_viewmodel.dart';
 import '../widgets/home_app_bar.dart';
 import '../widgets/home_search_bar.dart';
 import '../widgets/home_filter_bar.dart';
-import '../../../../core/config/feature_flags.dart';
 import '../widgets/home_safety_banner.dart';
-import '../widgets/sos_floating_button.dart';
+import '../../models/feedback_prompt_policy.dart';
 import '../../models/seasonal_greeting.dart';
 import '../widgets/seasonal_greeting_banner.dart';
 import '../widgets/home_requests_list.dart';
@@ -78,7 +77,6 @@ class _HomeScreenState extends State<HomeScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkVpnStatus();
       _checkLocationPermission();
-      _checkFeedbackPrompt();
       _checkSafetyBanner();
       _checkSeasonalGreeting();
       _checkRegionalUpdatePrompt();
@@ -210,9 +208,12 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
+  bool _whatsNewShown = false;
+
   Future<void> _checkVersionUpdate() async {
     final newVersion = await VersionService.checkUpdateNeeded();
     if (newVersion != null && mounted) {
+      _whatsNewShown = true;
       await Future.delayed(const Duration(milliseconds: 1500));
       if (!mounted) return;
       await UpdateNoticeModal.show(
@@ -221,6 +222,8 @@ class _HomeScreenState extends State<HomeScreen>
         () => VersionService.markAsNotified(),
       );
     }
+    // The feedback sheet never shares a launch with What's New.
+    _checkFeedbackPrompt();
     if (mounted) _checkStoreUpdate();
   }
 
@@ -338,25 +341,25 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   Future<void> _checkFeedbackPrompt() async {
+    if (_whatsNewShown) return;
     await Future.delayed(const Duration(seconds: 12));
     if (!mounted) return;
     final prefs = await SharedPreferences.getInstance();
-    final launchCount = prefs.getInt('app_launch_count') ?? 0;
-    if (launchCount < 3) return;
-
-    final lastPromptTimeStr = prefs.getString('last_feedback_prompt_time');
-    final lastPromptType = prefs.getString('last_feedback_prompt_type');
-
-    if (lastPromptTimeStr != null) {
-      final lastPromptTime = DateTime.parse(lastPromptTimeStr);
-      final difference = DateTime.now().difference(lastPromptTime).inDays;
-      if (lastPromptType == 'submit' && difference < 30) return;
-      if (lastPromptType == 'ignore' && difference < 5) return;
-    }
-    _showFeedbackInvitation();
+    final show = await FeedbackPromptStore.shouldShow(
+      prefs,
+      now: DateTime.now(),
+      whatsNewShownThisLaunch: _whatsNewShown,
+    );
+    if (show && mounted) _showFeedbackInvitation();
   }
 
   void _showFeedbackInvitation() {
+    var answered = false;
+    Future<void> answer(FeedbackPromptOutcome outcome) {
+      answered = true;
+      return FeedbackPromptStore.record(outcome);
+    }
+
     showModalBottomSheet(
       context: context,
       useRootNavigator: true,
@@ -401,15 +404,7 @@ class _HomeScreenState extends State<HomeScreen>
                     AppHaptic(
                       onTap: () async {
                         Navigator.pop(context);
-                        final prefs = await SharedPreferences.getInstance();
-                        await prefs.setString(
-                          'last_feedback_prompt_time',
-                          DateTime.now().toIso8601String(),
-                        );
-                        await prefs.setString(
-                          'last_feedback_prompt_type',
-                          'submit',
-                        ); // Consider 'rate' but shared logic
+                        await answer(FeedbackPromptOutcome.rated);
                         await RatingService.requestReview();
                       },
                       child: Container(
@@ -449,16 +444,7 @@ class _HomeScreenState extends State<HomeScreen>
                           child: TextButton(
                             onPressed: () async {
                               Navigator.pop(context);
-                              final prefs =
-                                  await SharedPreferences.getInstance();
-                              await prefs.setString(
-                                'last_feedback_prompt_time',
-                                DateTime.now().toIso8601String(),
-                              );
-                              await prefs.setString(
-                                'last_feedback_prompt_type',
-                                'ignore',
-                              );
+                              await answer(FeedbackPromptOutcome.dismissed);
                             },
                             child: Text(
                               AppLocalizations.of(context)!.maybeLater,
@@ -469,6 +455,7 @@ class _HomeScreenState extends State<HomeScreen>
                         Expanded(
                           child: OutlinedButton(
                             onPressed: () {
+                              answer(FeedbackPromptOutcome.feedback);
                               Navigator.pop(context);
                               context.push('/feedback');
                             },
@@ -498,7 +485,13 @@ class _HomeScreenState extends State<HomeScreen>
           ),
         ),
       ),
-    );
+    ).whenComplete(() {
+      // Swiping it away or tapping outside also counts, or it would return
+      // on the next launch.
+      if (!answered) {
+        FeedbackPromptStore.record(FeedbackPromptOutcome.dismissed);
+      }
+    });
   }
 
   // --- Build Methods ---
@@ -585,20 +578,6 @@ class _HomeScreenState extends State<HomeScreen>
               ],
             ),
           ),
-
-          // Emergency SOS. Hidden unless SOS_ENABLED=true in .env.
-          if (FeatureFlags.sosEnabled)
-            const Positioned.fill(
-              child: SideStripInset(
-                child: Align(
-                  alignment: Alignment.bottomLeft,
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 18, bottom: 128),
-                    child: SosFloatingButton(),
-                  ),
-                ),
-              ),
-            ),
 
           // Aura AI Floating Orb. Kept clear of the iPhone Duo status strip, which
           // is frosted and would hide it.

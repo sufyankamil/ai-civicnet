@@ -88,12 +88,12 @@ class _ServiceHealthBannerState extends State<ServiceHealthBanner>
       width: double.infinity,
       decoration: BoxDecoration(
         color: containerBg,
-        border: Border(
-          bottom: BorderSide(color: borderColor, width: 1.2),
-        ),
+        border: Border(bottom: BorderSide(color: borderColor, width: 1.2)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFFF9F43).withValues(alpha: isDark ? 0.12 : 0.08),
+            color: const Color(
+              0xFFFF9F43,
+            ).withValues(alpha: isDark ? 0.12 : 0.08),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -113,13 +113,15 @@ class _ServiceHealthBannerState extends State<ServiceHealthBanner>
                     return Container(
                       padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFF9F43)
-                            .withValues(alpha: 0.18 * _pulseAnimation.value),
+                        color: const Color(
+                          0xFFFF9F43,
+                        ).withValues(alpha: 0.18 * _pulseAnimation.value),
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFFF9F43)
-                                .withValues(alpha: 0.4 * _pulseAnimation.value),
+                            color: const Color(
+                              0xFFFF9F43,
+                            ).withValues(alpha: 0.4 * _pulseAnimation.value),
                             blurRadius: 8 * _pulseAnimation.value,
                             spreadRadius: 1 * _pulseAnimation.value,
                           ),
@@ -141,7 +143,8 @@ class _ServiceHealthBannerState extends State<ServiceHealthBanner>
                   child: GestureDetector(
                     onTap: () {
                       AppHaptic.lightImpact();
-                      final navContext = rootNavigatorKey.currentContext ?? context;
+                      final navContext =
+                          rootNavigatorKey.currentContext ?? context;
                       ServiceStatusSheet.show(navContext);
                     },
                     child: RichText(

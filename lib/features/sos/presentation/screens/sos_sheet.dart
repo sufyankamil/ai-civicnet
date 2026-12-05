@@ -8,6 +8,7 @@ import '../../domain/emergency_numbers.dart';
 import '../../domain/sos_failure.dart';
 import '../viewmodels/sos_viewmodel.dart';
 import '../widgets/hold_to_confirm_button.dart';
+import '../widgets/sos_caution_notice.dart';
 
 /// The region used for the emergency number, from the device settings.
 String? deviceCountryCode() =>
@@ -76,6 +77,8 @@ class _SosSheetState extends State<SosSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const SosCautionNotice(),
+          const SizedBox(height: 16),
           Text(
             l10n.sosSheetTitle,
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),

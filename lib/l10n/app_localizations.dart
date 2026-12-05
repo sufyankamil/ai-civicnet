@@ -2192,6 +2192,30 @@ abstract class AppLocalizations {
   /// **'CivicNet connects you with neighbors. It is not an emergency service, and nobody is guaranteed to respond.'**
   String get sosDisclaimer;
 
+  /// No description provided for @sosCautionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use with caution'**
+  String get sosCautionTitle;
+
+  /// No description provided for @sosCautionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS is for real emergencies only. You are responsible for your actions, and misuse can get your account suspended.'**
+  String get sosCautionBody;
+
+  /// No description provided for @settingsSosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency SOS'**
+  String get settingsSosTitle;
+
+  /// No description provided for @settingsSosSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert helpers near you in an emergency'**
+  String get settingsSosSubtitle;
+
   /// No description provided for @sosNoteLabel.
   ///
   /// In en, this message translates to:

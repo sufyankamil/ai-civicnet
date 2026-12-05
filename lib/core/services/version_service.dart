@@ -27,7 +27,16 @@ class VersionService {
       final prefs = await SharedPreferences.getInstance();
       final lastNotifiedVersion = prefs.getString(_kLastNotifiedVersionKey);
 
-      if (lastNotifiedVersion != currentVersion) {
+      // New install: remember this version so the next update is detected.
+      if (lastNotifiedVersion == null) {
+        await prefs.setString(_kLastNotifiedVersionKey, currentVersion);
+        return null;
+      }
+
+      if (shouldShowWhatsNew(
+        last: lastNotifiedVersion,
+        current: currentVersion,
+      )) {
         logger.d(
           'Update detected: Old Version ($lastNotifiedVersion) -> New Version ($currentVersion)',
         );
@@ -39,6 +48,14 @@ class VersionService {
       logger.e('Error checking version update', error: e);
       return null;
     }
+  }
+
+  /// Whether to show "What's New". A new install (nothing stored yet) never
+  /// sees it, and a change of the build number alone does not count: only a
+  /// new version number does.
+  static bool shouldShowWhatsNew({String? last, required String current}) {
+    if (last == null) return false;
+    return last.split('+').first != current.split('+').first;
   }
 
   /// Checks if a new version is available on the Store (App Store / Play Store).
@@ -153,22 +170,22 @@ class UpdateNote {
 class AppUpdates {
   static List<UpdateNote> get currentUpdates => [
     UpdateNote(
-      title: 'Aura AI Assistant',
+      title: 'CivicNet Pro',
       description:
-          "Tap the new glowing floating orb on your Home screen for instant neighborhood intelligence, urgent requests, and borrowable items.",
-      icon: Icons.auto_awesome_rounded,
+          "Try Pro free for 7 days for more AI help. Requests and events stay free for everyone.",
+      icon: Icons.workspace_premium_rounded,
     ),
     UpdateNote(
-      title: 'AI-Assisted Support',
+      title: 'Greetings for the Gulf',
       description:
-          "Get 24/7 intelligent assistance on opportunity matching, request creation, volunteering, and safety directly in Settings.",
-      icon: Icons.support_agent_rounded,
+          "National Day greetings now show for the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Pick your country in Edit Profile.",
+      icon: Icons.celebration_rounded,
     ),
     UpdateNote(
-      title: 'Turbo Chat & Haptics',
+      title: 'Easier on the eyes',
       description:
-          "Experience ultra-smooth messaging with tactile haptic feedback and streamlined single-capsule input styling.",
-      icon: Icons.bolt_rounded,
+          "Dark mode is lighter, with clearer cards, so it is easier to read and move around.",
+      icon: Icons.dark_mode_rounded,
     ),
   ];
 }

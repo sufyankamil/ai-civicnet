@@ -1151,6 +1151,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'CivicNet connects you with neighbors. It is not an emergency service, and nobody is guaranteed to respond.';
 
   @override
+  String get sosCautionTitle => 'Use with caution';
+
+  @override
+  String get sosCautionBody =>
+      'SOS is for real emergencies only. You are responsible for your actions, and misuse can get your account suspended.';
+
+  @override
+  String get settingsSosTitle => 'Emergency SOS';
+
+  @override
+  String get settingsSosSubtitle => 'Alert helpers near you in an emergency';
+
+  @override
   String get sosNoteLabel => 'What\'s happening? (optional)';
 
   @override

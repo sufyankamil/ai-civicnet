@@ -560,6 +560,10 @@
     }
   },
   "sosDisclaimer": "CivicNet connects you with neighbors. It is not an emergency service, and nobody is guaranteed to respond.",
+  "sosCautionTitle": "Use with caution",
+  "sosCautionBody": "SOS is for real emergencies only. You are responsible for your actions, and misuse can get your account suspended.",
+  "settingsSosTitle": "Emergency SOS",
+  "settingsSosSubtitle": "Alert helpers near you in an emergency",
   "sosNoteLabel": "What's happening? (optional)",
   "sosHoldLabel": "Hold to alert nearby helpers",
   "sosHoldHint": "Hold for 2 seconds. Helpers within about 2 km get an alert with your location.",

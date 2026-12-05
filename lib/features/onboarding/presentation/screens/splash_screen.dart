@@ -95,4 +95,3 @@ class SplashScreen extends StatelessWidget {
     );
   }
 }
-

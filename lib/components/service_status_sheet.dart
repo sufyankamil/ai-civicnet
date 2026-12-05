@@ -42,9 +42,15 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
       });
 
       if (result.isHealthy) {
-        ToastService.showSuccess(context, 'Diagnostics passed: ${result.message}');
+        ToastService.showSuccess(
+          context,
+          'Diagnostics passed: ${result.message}',
+        );
       } else {
-        ToastService.showError(context, 'Diagnostics detected an issue: ${result.message}');
+        ToastService.showError(
+          context,
+          'Diagnostics detected an issue: ${result.message}',
+        );
       }
     }
   }
@@ -87,7 +93,8 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
     final mq = MediaQuery.of(context);
     final bottomInset = mq.viewInsets.bottom;
     final safeBottom = math.max(mq.padding.bottom, mq.viewPadding.bottom);
-    final effectiveBottomPadding = math.max(safeBottom, 20.0) + bottomInset + 12.0;
+    final effectiveBottomPadding =
+        math.max(safeBottom, 20.0) + bottomInset + 12.0;
 
     final sheetBg = isDark
         ? const Color(0xFF13111F).withValues(alpha: 0.94)
@@ -109,12 +116,12 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
             child: Container(
-              constraints: BoxConstraints(
-                maxHeight: mq.size.height * 0.72,
-              ),
+              constraints: BoxConstraints(maxHeight: mq.size.height * 0.72),
               decoration: BoxDecoration(
                 color: sheetBg,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(28),
+                ),
                 border: Border(
                   top: BorderSide(color: borderColor, width: 1.5),
                   left: BorderSide(color: borderColor, width: 1),
@@ -122,8 +129,15 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                 ),
               ),
               child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-                padding: EdgeInsets.fromLTRB(18, 10, 18, effectiveBottomPadding),
+                physics: const BouncingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
+                padding: EdgeInsets.fromLTRB(
+                  18,
+                  10,
+                  18,
+                  effectiveBottomPadding,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -134,7 +148,8 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                         width: 44,
                         height: 4.5,
                         decoration: BoxDecoration(
-                          color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.2),
+                          color: (isDark ? Colors.white : Colors.black)
+                              .withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
@@ -149,15 +164,23 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                           decoration: BoxDecoration(
                             gradient: isOperational
                                 ? const LinearGradient(
-                                    colors: [Color(0xFF00B894), Color(0xFF00CEC9)],
+                                    colors: [
+                                      Color(0xFF00B894),
+                                      Color(0xFF00CEC9),
+                                    ],
                                   )
                                 : const LinearGradient(
-                                    colors: [Color(0xFFFF9F43), Color(0xFFFF6B6B)],
+                                    colors: [
+                                      Color(0xFFFF9F43),
+                                      Color(0xFFFF6B6B),
+                                    ],
                                   ),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Icon(
-                            isOperational ? Icons.check_circle_outline_rounded : Icons.sensors_rounded,
+                            isOperational
+                                ? Icons.check_circle_outline_rounded
+                                : Icons.sensors_rounded,
                             color: Colors.white,
                             size: 20,
                           ),
@@ -172,14 +195,18 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w700,
-                                  color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                                  color: isDark
+                                      ? AppColors.textPrimaryDark
+                                      : AppColors.textPrimaryLight,
                                 ),
                               ),
                               Text(
                                 'Live community service status & health',
                                 style: TextStyle(
                                   fontSize: 12.5,
-                                  color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                  color: isDark
+                                      ? AppColors.textSecondaryDark
+                                      : AppColors.textSecondaryLight,
                                 ),
                               ),
                             ],
@@ -197,7 +224,12 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                     const SizedBox(height: 14),
 
                     // Primary Status Banner Card
-                    _buildPrimaryStatusCard(context, isDark, isOperational, incident),
+                    _buildPrimaryStatusCard(
+                      context,
+                      isDark,
+                      isOperational,
+                      incident,
+                    ),
                     const SizedBox(height: 12),
 
                     // Subsystem Telemetry Breakdown
@@ -208,12 +240,17 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                     SizedBox(
                       height: 48,
                       child: ElevatedButton.icon(
-                        onPressed: _isRunningDiagnostics ? null : _handleRunDiagnostics,
+                        onPressed: _isRunningDiagnostics
+                            ? null
+                            : _handleRunDiagnostics,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primaryLight,
                           foregroundColor: Colors.white,
                           elevation: 0,
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
@@ -224,7 +261,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                                 height: 18,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation(Colors.white),
+                                  valueColor: AlwaysStoppedAnimation(
+                                    Colors.white,
+                                  ),
                                 ),
                               )
                             : const Icon(Icons.refresh_rounded, size: 19),
@@ -232,8 +271,8 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                           _isRunningDiagnostics
                               ? 'Testing Connection...'
                               : (health.lastPingLatencyMs > 0
-                                  ? 'Run Live Diagnostics (${health.lastPingLatencyMs}ms)'
-                                  : 'Run Live Diagnostics'),
+                                    ? 'Run Live Diagnostics (${health.lastPingLatencyMs}ms)'
+                                    : 'Run Live Diagnostics'),
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -250,7 +289,10 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                       child: OutlinedButton.icon(
                         onPressed: _openSupport,
                         style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
                           side: BorderSide(
                             color: isDark
                                 ? Colors.white.withValues(alpha: 0.15)
@@ -282,7 +324,10 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                             Navigator.of(context).pop();
                           },
                           style: TextButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 10,
+                            ),
                             minimumSize: const Size(0, 44),
                           ),
                           child: Text(
@@ -327,7 +372,8 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
 
     final statusDesc = isOperational
         ? 'All neighborhood feeds, smart matching, and messaging services are running smoothly.'
-        : (incident?.description ?? 'Services are currently degraded. Our engineering monitors are tracking the issue.');
+        : (incident?.description ??
+              'Services are currently degraded. Our engineering monitors are tracking the issue.');
 
     return Container(
       padding: const EdgeInsets.all(13),
@@ -345,12 +391,17 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                 width: 10,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: isOperational ? const Color(0xFF00B894) : const Color(0xFFFF9F43),
+                  color: isOperational
+                      ? const Color(0xFF00B894)
+                      : const Color(0xFFFF9F43),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: (isOperational ? const Color(0xFF00B894) : const Color(0xFFFF9F43))
-                          .withValues(alpha: 0.5),
+                      color:
+                          (isOperational
+                                  ? const Color(0xFF00B894)
+                                  : const Color(0xFFFF9F43))
+                              .withValues(alpha: 0.5),
                       blurRadius: 6,
                       spreadRadius: 1,
                     ),
@@ -365,8 +416,12 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: isOperational
-                        ? (isDark ? const Color(0xFF55EFC4) : const Color(0xFF00875A))
-                        : (isDark ? const Color(0xFFFFBE76) : const Color(0xFFC05621)),
+                        ? (isDark
+                              ? const Color(0xFF55EFC4)
+                              : const Color(0xFF00875A))
+                        : (isDark
+                              ? const Color(0xFFFFBE76)
+                              : const Color(0xFFC05621)),
                   ),
                 ),
               ),
@@ -377,7 +432,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
             statusDesc,
             style: TextStyle(
               fontSize: 13,
-              color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+              color: isDark
+                  ? AppColors.textSecondaryDark
+                  : AppColors.textSecondaryLight,
               height: 1.35,
             ),
           ),
@@ -386,7 +443,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: (isDark ? Colors.black : Colors.white).withValues(alpha: 0.25),
+                color: (isDark ? Colors.black : Colors.white).withValues(
+                  alpha: 0.25,
+                ),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -395,7 +454,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                   Icon(
                     Icons.info_outline_rounded,
                     size: 14,
-                    color: isDark ? const Color(0xFFFFBE76) : const Color(0xFFC05621),
+                    color: isDark
+                        ? const Color(0xFFFFBE76)
+                        : const Color(0xFFC05621),
                   ),
                   const SizedBox(width: 6),
                   Flexible(
@@ -404,7 +465,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: isDark ? const Color(0xFFFFBE76) : const Color(0xFFC05621),
+                        color: isDark
+                            ? const Color(0xFFFFBE76)
+                            : const Color(0xFFC05621),
                       ),
                     ),
                   ),
@@ -423,7 +486,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
     ServiceHealthService health,
   ) {
     final isOperational = health.status == ServiceStatus.operational;
-    final pingLatency = health.lastPingLatencyMs > 0 ? '${health.lastPingLatencyMs}ms' : 'Ready';
+    final pingLatency = health.lastPingLatencyMs > 0
+        ? '${health.lastPingLatencyMs}ms'
+        : 'Ready';
 
     return Column(
       children: [
@@ -479,7 +544,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
         color: itemBg,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: isDark ? Colors.white.withValues(alpha: 0.06) : Colors.black.withValues(alpha: 0.05),
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.06)
+              : Colors.black.withValues(alpha: 0.05),
         ),
       ),
       child: Row(
@@ -487,7 +554,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
           Icon(
             icon,
             size: 22,
-            color: isOperational ? AppColors.primaryLight : const Color(0xFFFF9F43),
+            color: isOperational
+                ? AppColors.primaryLight
+                : const Color(0xFFFF9F43),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -500,7 +569,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                     fontSize: 13.5,
                     fontWeight: FontWeight.w600,
                     height: 1.25,
-                    color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                    color: isDark
+                        ? AppColors.textPrimaryDark
+                        : AppColors.textPrimaryLight,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -509,7 +580,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                   style: TextStyle(
                     fontSize: 11.5,
                     height: 1.3,
-                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                    color: isDark
+                        ? AppColors.textSecondaryDark
+                        : AppColors.textSecondaryLight,
                   ),
                 ),
               ],
@@ -521,8 +594,11 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: (isOperational ? const Color(0xFF00B894) : const Color(0xFFFF9F43))
-                      .withValues(alpha: 0.15),
+                  color:
+                      (isOperational
+                              ? const Color(0xFF00B894)
+                              : const Color(0xFFFF9F43))
+                          .withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -530,7 +606,9 @@ class _ServiceStatusSheetState extends State<ServiceStatusSheet> {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: isOperational ? const Color(0xFF00B894) : const Color(0xFFFF9F43),
+                    color: isOperational
+                        ? const Color(0xFF00B894)
+                        : const Color(0xFFFF9F43),
                   ),
                 ),
               ),
