@@ -28,23 +28,51 @@ Future<bool> showAppConfirmDialog(
   return result ?? false;
 }
 
+/// A one-button notice in the same style. Resolves when it is closed.
+Future<void> showAppInfoDialog(
+  BuildContext context, {
+  required String title,
+  required String message,
+  required String buttonLabel,
+  IconData? icon,
+  bool selectable = false,
+}) {
+  return showDialog<void>(
+    context: context,
+    barrierColor: Colors.black.withValues(alpha: 0.55),
+    builder: (_) => AppConfirmDialog(
+      title: title,
+      message: message,
+      confirmLabel: buttonLabel,
+      icon: icon,
+      selectable: selectable,
+    ),
+  );
+}
+
 class AppConfirmDialog extends StatelessWidget {
   const AppConfirmDialog({
     super.key,
     required this.title,
     required this.message,
     required this.confirmLabel,
-    required this.cancelLabel,
+    this.cancelLabel,
     this.destructive = false,
     this.icon,
+    this.selectable = false,
   });
 
   final String title;
   final String message;
   final String confirmLabel;
-  final String cancelLabel;
+
+  /// When null, only the confirm button is shown (an info dialog).
+  final String? cancelLabel;
   final bool destructive;
   final IconData? icon;
+
+  /// Lets the user select and copy the message text.
+  final bool selectable;
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +80,11 @@ class AppConfirmDialog extends StatelessWidget {
     final scheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
     final accent = destructive ? scheme.error : scheme.primary;
+    final messageStyle = TextStyle(
+      fontSize: 14,
+      height: 1.45,
+      color: scheme.onSurfaceVariant,
+    );
 
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -100,41 +133,42 @@ class AppConfirmDialog extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                message,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.45,
-                  color: scheme.onSurfaceVariant,
-                ),
-              ),
+              if (selectable)
+                SelectableText(
+                  message,
+                  textAlign: TextAlign.center,
+                  style: messageStyle,
+                )
+              else
+                Text(message, textAlign: TextAlign.center, style: messageStyle),
               const SizedBox(height: 24),
               Row(
                 children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        HapticFeedback.selectionClick();
-                        Navigator.pop(context, false);
-                      },
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        foregroundColor: scheme.onSurface,
-                        side: BorderSide(
-                          color: scheme.onSurface.withValues(alpha: 0.2),
+                  if (cancelLabel != null) ...[
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () {
+                          HapticFeedback.selectionClick();
+                          Navigator.pop(context, false);
+                        },
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          foregroundColor: scheme.onSurface,
+                          side: BorderSide(
+                            color: scheme.onSurface.withValues(alpha: 0.2),
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
                         ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                        child: Text(
+                          cancelLabel!,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
-                      ),
-                      child: Text(
-                        cancelLabel,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
+                    const SizedBox(width: 12),
+                  ],
                   Expanded(
                     child: FilledButton(
                       onPressed: () {

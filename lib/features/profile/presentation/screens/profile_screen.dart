@@ -851,20 +851,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                           context,
                         )!.verifiedLeaderStatus,
                         onTap: () {
-                          showAdaptiveDialog(
-                            context: context,
-                            builder: (context) => AlertDialog.adaptive(
-                              title: const Text('Verified Leader'),
-                              content: const Text(
+                          showAppInfoDialog(
+                            context,
+                            title: 'Verified Leader',
+                            message:
                                 'Congratulations! You are a verified community leader. You can now post official news announcements to the community feed.',
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () => Navigator.pop(context),
-                                  child: const Text('Awesome'),
-                                ),
-                              ],
-                            ),
+                            buttonLabel: 'Awesome',
+                            icon: Icons.verified_rounded,
                           );
                         },
                         isDark: isDark,
@@ -900,21 +893,14 @@ class _ProfileScreenState extends State<ProfileScreen>
                           iconColor: Colors.redAccent,
                           label: 'Application Limit Reached',
                           onTap: () {
-                            showAdaptiveDialog(
-                              context: context,
-                              builder: (context) => AlertDialog.adaptive(
-                                title: const Text('Application Limit'),
-                                content: Text(
+                            showAppInfoDialog(
+                              context,
+                              title: 'Application Limit',
+                              message:
                                   'Your application has been declined 3 times. To ensure quality, there is a 30-day waiting period.\n\n'
                                   'You can reapply in $daysLeft ${daysLeft == 1 ? 'day' : 'days'} (on ${end.day}/${end.month}/${end.year}).',
-                                ),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Navigator.pop(context),
-                                    child: const Text('Got it'),
-                                  ),
-                                ],
-                              ),
+                              buttonLabel: 'Got it',
+                              icon: Icons.timer_outlined,
                             );
                           },
                           isDark: isDark,

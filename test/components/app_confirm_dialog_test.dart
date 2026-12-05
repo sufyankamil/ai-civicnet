@@ -82,4 +82,57 @@ void main() {
     final bg = button.style!.backgroundColor!.resolve({});
     expect(bg, AppTheme.darkTheme.colorScheme.primary);
   });
+
+  group('showAppInfoDialog', () {
+    Future<void> openInfo(
+      WidgetTester tester, {
+      bool selectable = false,
+    }) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => showAppInfoDialog(
+                  context,
+                  title: 'Application Limit',
+                  message: 'You can reapply in 3 days.',
+                  buttonLabel: 'Got it',
+                  icon: Icons.timer_outlined,
+                  selectable: selectable,
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('shows one button and no cancel', (tester) async {
+      await openInfo(tester);
+      expect(find.text('Application Limit'), findsOneWidget);
+      expect(find.text('You can reapply in 3 days.'), findsOneWidget);
+      expect(find.text('Got it'), findsOneWidget);
+      expect(find.byType(OutlinedButton), findsNothing);
+      expect(find.byType(FilledButton), findsOneWidget);
+    });
+
+    testWidgets('the button closes it', (tester) async {
+      await openInfo(tester);
+      await tester.tap(find.text('Got it'));
+      await tester.pumpAndSettle();
+      expect(find.text('Application Limit'), findsNothing);
+    });
+
+    testWidgets('message can be selectable', (tester) async {
+      await openInfo(tester, selectable: true);
+      expect(find.byType(SelectableText), findsOneWidget);
+    });
+  });
 }
