@@ -159,6 +159,11 @@ Newest first. Format:
 - Notes / gotchas:
 ```
 
+### 2026-12-05 — Android toolchain and Firebase upgrade (#129)
+- What changed: Gradle 9.1.0, AGP 9.0.1, Kotlin 2.3.20 and newer Firebase Gradle plugins (perf 2.0.2, google-services 4.6.0, crashlytics 3.0.8). The app now uses AGP built-in Kotlin (removed `android.builtInKotlin=false`, `android.newDsl=false` and the `kotlin-android` plugin; Kotlin `jvmTarget` set to 11). `compileSdk` is forced to 36 on plugin subprojects. `firebase_core` 4.15.2, `firebase_messaging` 16.7.1, `firebase_crashlytics` 5.4.1, `firebase_performance` 0.11.7 (plus transitive packages). `startup_service.dart` hides `FirebaseService` from `firebase_core`, which now exports a class of that name.
+- Key files: `android/build.gradle.kts`, `android/settings.gradle.kts`, `android/app/build.gradle.kts`, `android/gradle.properties`, `android/gradle/wrapper/gradle-wrapper.properties`, `pubspec.lock`, `lib/services/startup_service.dart`, iOS `Package.resolved` files.
+- Notes / gotchas: `firebase_performance` 0.11.2 never compiled its Kotlin under AGP 9, which forced the Firebase upgrade. `kotlin.android` stays declared in `settings.gradle.kts` (apply false) only to satisfy Flutter's minimum Kotlin check. Release AAB and `flutter build ios --no-codesign` build, analyze is clean and tests pass; push, Crashlytics and Performance were not run on a device. Several plugins still apply KGP themselves (build warning).
+
 ### 2026-12-01 — Website: Android beta signup section (#126)
 - What changed: new "Android beta" section and nav link on the landing page. The email form opens a prefilled mail to the CivicNet inbox so Gmail addresses can be added to the Play closed-test tester list.
 - Key files: `website/index.html`.
