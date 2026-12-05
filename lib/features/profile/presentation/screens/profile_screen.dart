@@ -1,3 +1,4 @@
+import '../../../../components/app_confirm_dialog.dart';
 import '../../../../components/pro_badge.dart';
 import 'package:flutter/material.dart' hide Badge;
 import '../../../../widgets/adaptive_content_frame.dart';
@@ -956,35 +957,16 @@ class _ProfileScreenState extends State<ProfileScreen>
                   label: AppLocalizations.of(context)!.logout,
                   labelColor: Colors.red,
                   onTap: () async {
-                    final confirmed = await showAdaptiveDialog<bool>(
-                      context: context,
-                      builder: (ctx) => AlertDialog.adaptive(
-                        title: Text(
-                          AppLocalizations.of(context)!.logoutConfirm,
-                        ),
-                        content: Text(
-                          AppLocalizations.of(context)!.logoutDescription,
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(ctx, false),
-                            child: Text(AppLocalizations.of(context)!.cancel),
-                          ),
-                          TextButton(
-                            onPressed: () => Navigator.pop(ctx, true),
-                            style: TextButton.styleFrom(
-                              foregroundColor: Colors.red,
-                            ),
-                            child: Text(
-                              AppLocalizations.of(context)!.logout,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    final confirmed = await showAppConfirmDialog(
+                      context,
+                      title: AppLocalizations.of(context)!.logoutConfirm,
+                      message: AppLocalizations.of(context)!.logoutDescription,
+                      confirmLabel: AppLocalizations.of(context)!.logout,
+                      cancelLabel: AppLocalizations.of(context)!.cancel,
+                      destructive: true,
+                      icon: Icons.logout_rounded,
                     );
+
                     if (confirmed == true) {
                       await SupabaseService().signOut();
                       if (context.mounted) context.go('/login');

@@ -1,5 +1,5 @@
+import '../../../../components/app_confirm_dialog.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:timeago/timeago.dart' as timeago;
@@ -436,33 +436,14 @@ class _ChatScreenState extends State<ChatScreen> {
     BuildContext context,
     ChatConversationEntity chat,
   ) async {
-    return await showAdaptiveDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog.adaptive(
-        title: const Text('Delete conversation?'),
-        actions: [
-          if (Theme.of(context).platform == TargetPlatform.iOS) ...[
-            CupertinoDialogAction(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
-            ),
-            CupertinoDialogAction(
-              isDestructiveAction: true,
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete'),
-            ),
-          ] else ...[
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete', style: TextStyle(color: Colors.red)),
-            ),
-          ],
-        ],
-      ),
+    return showAppConfirmDialog(
+      context,
+      title: 'Delete conversation?',
+      message: 'This conversation will be removed from your chats.',
+      confirmLabel: 'Delete',
+      cancelLabel: 'Cancel',
+      destructive: true,
+      icon: Icons.delete_outline_rounded,
     );
   }
 

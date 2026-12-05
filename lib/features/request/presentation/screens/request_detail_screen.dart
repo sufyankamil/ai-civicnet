@@ -412,25 +412,14 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
 
   Future<void> _confirmCompletion(legacy.RequestApplication app) async {
     Navigator.pop(context);
-    bool confirm =
-        await showAdaptiveDialog(
-          context: context,
-          builder: (context) => AlertDialog.adaptive(
-            title: const Text('Confirm Completion'),
-            content: Text('Mark as completed by ${app.applicantName}?'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(context, true),
-                child: const Text('Confirm'),
-              ),
-            ],
-          ),
-        ) ??
-        false;
+    final confirm = await showAppConfirmDialog(
+      context,
+      title: 'Confirm Completion',
+      message: 'Mark as completed by ${app.applicantName}?',
+      confirmLabel: 'Confirm',
+      cancelLabel: 'Cancel',
+      icon: Icons.task_alt_rounded,
+    );
     if (!confirm) return;
 
     try {

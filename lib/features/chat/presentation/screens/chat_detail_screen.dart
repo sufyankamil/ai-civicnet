@@ -1,3 +1,4 @@
+import '../../../../components/app_confirm_dialog.dart';
 import 'package:flutter/material.dart';
 import '../../../../widgets/adaptive_content_frame.dart';
 import 'package:flutter/cupertino.dart';
@@ -842,63 +843,24 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     );
   }
 
-  void _confirmDeleteConversation() {
-    showAdaptiveDialog(
-      context: context,
-      builder: (dialogContext) => AlertDialog.adaptive(
-        title: const Text('Delete conversation?'),
-        actions: [
-          if (Theme.of(dialogContext).platform == TargetPlatform.iOS) ...[
-            CupertinoDialogAction(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
-            ),
-            CupertinoDialogAction(
-              isDestructiveAction: true,
-              onPressed: () async {
-                Navigator.of(dialogContext).pop();
-                final success = await _viewModel.deleteConversation(
-                  widget.conversationId,
-                );
-                if (!mounted) return;
-                if (success) {
-                  ToastService.showSuccess(context, 'Conversation deleted');
-                } else {
-                  ToastService.showError(
-                    context,
-                    'Failed to delete conversation',
-                  );
-                }
-              },
-              child: const Text('Delete'),
-            ),
-          ] else ...[
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () async {
-                Navigator.of(dialogContext).pop();
-                final success = await _viewModel.deleteConversation(
-                  widget.conversationId,
-                );
-                if (!mounted) return;
-                if (success) {
-                  ToastService.showSuccess(context, 'Conversation deleted');
-                } else {
-                  ToastService.showError(
-                    context,
-                    'Failed to delete conversation',
-                  );
-                }
-              },
-              child: const Text('Delete', style: TextStyle(color: Colors.red)),
-            ),
-          ],
-        ],
-      ),
+  Future<void> _confirmDeleteConversation() async {
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: 'Delete conversation?',
+      message: 'This conversation will be removed from your chats.',
+      confirmLabel: 'Delete',
+      cancelLabel: 'Cancel',
+      destructive: true,
+      icon: Icons.delete_outline_rounded,
     );
+    if (!confirmed || !mounted) return;
+    final success = await _viewModel.deleteConversation(widget.conversationId);
+    if (!mounted) return;
+    if (success) {
+      ToastService.showSuccess(context, 'Conversation deleted');
+    } else {
+      ToastService.showError(context, 'Failed to delete conversation');
+    }
   }
 
   void _showBlockOptions() {
@@ -988,44 +950,18 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     );
   }
 
-  void _confirmBlock() {
-    showAdaptiveDialog(
-      context: context,
-      builder: (context) => AlertDialog.adaptive(
-        title: Text(AppLocalizations.of(context)!.blockUserConfirm),
-        content: Text(
+  Future<void> _confirmBlock() async {
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: AppLocalizations.of(context)!.blockUserConfirm,
+      message:
           'You will no longer receive messages from ${widget.otherUserName}. They will not be notified.',
-        ),
-        actions: [
-          if (Theme.of(context).platform == TargetPlatform.iOS) ...[
-            CupertinoDialogAction(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
-            ),
-            CupertinoDialogAction(
-              isDestructiveAction: true,
-              onPressed: () {
-                Navigator.pop(context);
-                _blockUser();
-              },
-              child: const Text('Block'),
-            ),
-          ] else ...[
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-                _blockUser();
-              },
-              child: const Text('Block', style: TextStyle(color: Colors.red)),
-            ),
-          ],
-        ],
-      ),
+      confirmLabel: 'Block',
+      cancelLabel: 'Cancel',
+      destructive: true,
+      icon: Icons.block_rounded,
     );
+    if (confirmed && mounted) _blockUser();
   }
 
   Future<void> _blockUser() async {
@@ -1198,44 +1134,17 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     );
   }
 
-  void _confirmDeleteMessage(MessageEntity message) {
-    showAdaptiveDialog(
-      context: context,
-      builder: (context) => AlertDialog.adaptive(
-        title: const Text('Delete message?'),
-        content: const Text(
-          'This message will be deleted for everyone in this chat.',
-        ),
-        actions: [
-          if (Theme.of(context).platform == TargetPlatform.iOS) ...[
-            CupertinoDialogAction(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
-            ),
-            CupertinoDialogAction(
-              isDestructiveAction: true,
-              onPressed: () {
-                Navigator.pop(context);
-                _deleteMessage(message);
-              },
-              child: const Text('Delete'),
-            ),
-          ] else ...[
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-                _deleteMessage(message);
-              },
-              child: const Text('Delete', style: TextStyle(color: Colors.red)),
-            ),
-          ],
-        ],
-      ),
+  Future<void> _confirmDeleteMessage(MessageEntity message) async {
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: 'Delete message?',
+      message: 'This message will be deleted for everyone in this chat.',
+      confirmLabel: 'Delete',
+      cancelLabel: 'Cancel',
+      destructive: true,
+      icon: Icons.delete_outline_rounded,
     );
+    if (confirmed && mounted) _deleteMessage(message);
   }
 
   Future<void> _deleteMessage(MessageEntity message) async {

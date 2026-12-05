@@ -1,3 +1,4 @@
+import '../../../../components/app_confirm_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../viewmodels/assets_viewmodel.dart';
@@ -187,29 +188,21 @@ class MyAssetsScreen extends GetView<AssetsViewModel> {
     );
   }
 
-  void _confirmDelete(BuildContext context, CommunityAsset asset) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Delete Asset?'),
-        content: Text(
+  Future<void> _confirmDelete(
+    BuildContext context,
+    CommunityAsset asset,
+  ) async {
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: 'Delete Asset?',
+      message:
           'Are you sure you want to remove "${asset.title}" from your library?',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () {
-              controller.deleteAsset(asset.id);
-              Navigator.pop(context);
-            },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
-          ),
-        ],
-      ),
+      confirmLabel: 'Delete',
+      cancelLabel: 'Cancel',
+      destructive: true,
+      icon: Icons.delete_outline_rounded,
     );
+    if (confirmed) controller.deleteAsset(asset.id);
   }
 
   IconData _getCategoryIcon(AssetCategory category) {

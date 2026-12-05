@@ -1,3 +1,4 @@
+import '../../../../components/app_confirm_dialog.dart';
 import 'package:flutter/material.dart';
 import '../../../../services/supabase_service.dart';
 import '../../../../theme/app_theme.dart';
@@ -283,28 +284,15 @@ class _ActiveSessionsScreenState extends State<ActiveSessionsScreen> {
   }
 
   Future<void> _confirmRevokeAllOthers() async {
-    final confirmed = await showAdaptiveDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog.adaptive(
-        title: const Text('Secure Account?'),
-        content: const Text(
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: 'Secure Account?',
+      message:
           'This will log out all other devices except this one. You will stay logged in here.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text(
-              'Log Out All',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-        ],
-      ),
+      confirmLabel: 'Log Out All',
+      cancelLabel: 'Cancel',
+      destructive: true,
+      icon: Icons.shield_outlined,
     );
 
     if (confirmed == true) {
@@ -334,28 +322,14 @@ class _ActiveSessionsScreenState extends State<ActiveSessionsScreen> {
   }
 
   Future<void> _confirmRevocation(UserSession session) async {
-    final confirmed = await showAdaptiveDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog.adaptive(
-        title: const Text('Log out of device?'),
-        content: Text(
-          'Are you sure you want to log out of ${session.deviceName}?',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text(
-              'Log out',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-        ],
-      ),
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: 'Log out of device?',
+      message: 'Are you sure you want to log out of ${session.deviceName}?',
+      confirmLabel: 'Log out',
+      cancelLabel: 'Cancel',
+      destructive: true,
+      icon: Icons.phonelink_erase_rounded,
     );
 
     if (confirmed == true) {

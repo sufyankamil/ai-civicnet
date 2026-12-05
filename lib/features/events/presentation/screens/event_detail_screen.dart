@@ -1,3 +1,4 @@
+import '../../../../components/app_confirm_dialog.dart';
 import 'dart:ui';
 import '../../../../widgets/adaptive_content_frame.dart';
 import 'package:flutter/material.dart';
@@ -1108,58 +1109,29 @@ class EventDetailScreen extends StatelessWidget {
     return timeago.format(date, locale: locale);
   }
 
-  void _showDeleteConfirmation(
+  Future<void> _showDeleteConfirmation(
     BuildContext context,
     EventsViewModel viewModel,
     String eventId,
-  ) {
-    showAdaptiveDialog(
-      context: context,
-      builder: (context) => AlertDialog.adaptive(
-        title: Text(
-          AppLocalizations.of(context)!.deleteEvent,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        content: Text(AppLocalizations.of(context)!.deleteEventConfirm),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(
-              AppLocalizations.of(context)!.cancel,
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.white70
-                    : Colors.black87,
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: () async {
-              Navigator.pop(context); // Close dialog
-              final error = await viewModel.deleteEvent(eventId);
-              if (error == null) {
-                if (context.mounted) {
-                  ToastService.showSuccess(
-                    context,
-                    AppLocalizations.of(context)!.eventDeletedSuccess,
-                  );
-                }
-                // The Obx in EventDetailScreen will handle the pop back to list
-              } else {
-                if (context.mounted) {
-                  ToastService.showError(context, error);
-                }
-              }
-            },
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: Text(
-              AppLocalizations.of(context)!.delete,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-        ],
-      ),
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: l10n.deleteEvent,
+      message: l10n.deleteEventConfirm,
+      confirmLabel: l10n.delete,
+      cancelLabel: l10n.cancel,
+      destructive: true,
+      icon: Icons.delete_outline_rounded,
     );
+    if (!confirmed || !context.mounted) return;
+    final error = await viewModel.deleteEvent(eventId);
+    if (!context.mounted) return;
+    if (error == null) {
+      ToastService.showSuccess(context, l10n.eventDeletedSuccess);
+      // The Obx in EventDetailScreen will handle the pop back to list
+    } else {
+      ToastService.showError(context, error);
+    }
   }
 }
