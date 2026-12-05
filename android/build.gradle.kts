@@ -7,7 +7,7 @@ allprojects {
         resolutionStrategy {
             eachDependency {
                 if (requested.group == "org.jetbrains.kotlin") {
-                    useVersion("2.1.0")
+                    useVersion("2.3.20")
                 }
             }
         }
@@ -26,6 +26,17 @@ subprojects {
 }
 subprojects {
     project.evaluationDependsOn(":app")
+}
+
+// Some plugins (e.g. vpn_connection_detector) pin an old compileSdk, but their
+// dependencies (connectivity_plus) require 36+. Force 36 for every Android library.
+subprojects {
+    if (state.executed) {
+        return@subprojects
+    }
+    afterEvaluate {
+        extensions.findByType(com.android.build.api.dsl.LibraryExtension::class.java)?.compileSdk = 36
+    }
 }
 
 tasks.register<Delete>("clean") {
