@@ -61,26 +61,28 @@ class SupportViewModel extends GetxController {
       logger.i('SupportViewModel: Conversation ID: $id');
 
       // Listen to Realtime stream of messages
-      _supabase.getSupportMessagesStream(id).listen(
-        (newMessages) {
-          messages.value = newMessages;
+      _supabase
+          .getSupportMessagesStream(id)
+          .listen(
+            (newMessages) {
+              messages.value = newMessages;
 
-          // Rebuild AI history context from loaded messages
-          _aiHistory.clear();
-          for (final msg in newMessages) {
-            if (msg.senderType == SupportSenderType.user) {
-              _aiHistory.add(Content.text(msg.content));
-            } else if (msg.senderType == SupportSenderType.bot) {
-              _aiHistory.add(Content('model', [TextPart(msg.content)]));
-            }
-          }
-        },
-        onError: (err) {
-          logger.e('SupportViewModel: Realtime message stream error: $err');
-          errorMessage.value =
-              'Connection to chat support lost. Messages are still stored.';
-        },
-      );
+              // Rebuild AI history context from loaded messages
+              _aiHistory.clear();
+              for (final msg in newMessages) {
+                if (msg.senderType == SupportSenderType.user) {
+                  _aiHistory.add(Content.text(msg.content));
+                } else if (msg.senderType == SupportSenderType.bot) {
+                  _aiHistory.add(Content('model', [TextPart(msg.content)]));
+                }
+              }
+            },
+            onError: (err) {
+              logger.e('SupportViewModel: Realtime message stream error: $err');
+              errorMessage.value =
+                  'Connection to chat support lost. Messages are still stored.';
+            },
+          );
 
       // If this is a fresh conversation with no messages, send the AI welcome greeting
       await Future.delayed(const Duration(milliseconds: 600));

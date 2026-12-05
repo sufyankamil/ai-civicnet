@@ -33,10 +33,14 @@ class PollCard extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 24),
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.03),
+        color: (isDark ? Colors.white : Colors.black).withValues(
+          alpha: isDark ? 0.07 : 0.03,
+        ),
         borderRadius: BorderRadius.circular(28),
         border: Border.all(
-          color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.05),
+          color: (isDark ? Colors.white : Colors.black).withValues(
+            alpha: isDark ? 0.12 : 0.05,
+          ),
           width: 1,
         ),
       ),

@@ -19,10 +19,14 @@ class GuildCard extends StatelessWidget {
       width: 260,
       margin: const EdgeInsets.only(right: 16),
       decoration: BoxDecoration(
-        color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.03),
+        color: (isDark ? Colors.white : Colors.black).withValues(
+          alpha: isDark ? 0.07 : 0.03,
+        ),
         borderRadius: BorderRadius.circular(28),
         border: Border.all(
-          color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.05),
+          color: (isDark ? Colors.white : Colors.black).withValues(
+            alpha: isDark ? 0.12 : 0.05,
+          ),
           width: 1,
         ),
       ),

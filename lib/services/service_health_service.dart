@@ -5,16 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'logger_service.dart';
 
-enum ServiceStatus {
-  operational,
-  degraded,
-  outage,
-}
+enum ServiceStatus { operational, degraded, outage }
 
-enum IncidentSource {
-  localDetection,
-  remoteCloudStatus,
-}
+enum IncidentSource { localDetection, remoteCloudStatus }
 
 class ServiceIncident {
   final String title;
@@ -61,7 +54,8 @@ class DiagnosticResult {
 }
 
 class ServiceHealthService extends ChangeNotifier {
-  static final ServiceHealthService _instance = ServiceHealthService._internal();
+  static final ServiceHealthService _instance =
+      ServiceHealthService._internal();
   factory ServiceHealthService() => _instance;
   ServiceHealthService._internal();
 
@@ -82,7 +76,8 @@ class ServiceHealthService extends ChangeNotifier {
   ServiceStatus get status => _status;
   ServiceIncident? get activeIncident => _activeIncident;
   bool get isBannerDismissed => _isBannerDismissed;
-  bool get hasActiveIncident => _status != ServiceStatus.operational && _activeIncident != null;
+  bool get hasActiveIncident =>
+      _status != ServiceStatus.operational && _activeIncident != null;
   bool get shouldShowBanner => hasActiveIncident && !_isBannerDismissed;
   int get lastPingLatencyMs => _lastPingLatencyMs;
   List<OperationLog> get recentLogs => List.unmodifiable(_recentLogs);
@@ -101,11 +96,13 @@ class ServiceHealthService extends ChangeNotifier {
 
   /// Records a successful data operation (GET, POST, UPDATE)
   void recordSuccess({required String operation}) {
-    _addLog(OperationLog(
-      operation: operation,
-      isSuccess: true,
-      timestamp: DateTime.now(),
-    ));
+    _addLog(
+      OperationLog(
+        operation: operation,
+        isSuccess: true,
+        timestamp: DateTime.now(),
+      ),
+    );
 
     _consecutiveSuccesses++;
     if (_consecutiveFailures > 0) {
@@ -116,7 +113,9 @@ class ServiceHealthService extends ChangeNotifier {
     if (_status != ServiceStatus.operational &&
         _activeIncident?.source == IncidentSource.localDetection &&
         _consecutiveSuccesses >= 2) {
-      logger.i('Service Health Auto-Recovery: Back to operational after successful operations.');
+      logger.i(
+        'Service Health Auto-Recovery: Back to operational after successful operations.',
+      );
       _status = ServiceStatus.operational;
       _activeIncident = null;
       _isBannerDismissed = false;
@@ -133,12 +132,14 @@ class ServiceHealthService extends ChangeNotifier {
     final now = DateTime.now();
     final errStr = error.toString();
 
-    _addLog(OperationLog(
-      operation: operation,
-      isSuccess: false,
-      error: errStr,
-      timestamp: now,
-    ));
+    _addLog(
+      OperationLog(
+        operation: operation,
+        isSuccess: false,
+        error: errStr,
+        timestamp: now,
+      ),
+    );
 
     _consecutiveFailures++;
     _consecutiveSuccesses = 0;
@@ -153,14 +154,19 @@ class ServiceHealthService extends ChangeNotifier {
     // Trigger banner if 5xx/server error OR >= 2 consecutive failures
     if (isSevereServerIssue || _consecutiveFailures >= 2) {
       // If previously dismissed but a brand new failure happened > 3 minutes later, un-dismiss
-      if (_isBannerDismissed && _lastFailureTime != null && now.difference(_lastFailureTime!).inMinutes > 3) {
+      if (_isBannerDismissed &&
+          _lastFailureTime != null &&
+          now.difference(_lastFailureTime!).inMinutes > 3) {
         _isBannerDismissed = false;
       }
 
-      _status = _consecutiveFailures >= 4 ? ServiceStatus.outage : ServiceStatus.degraded;
+      _status = _consecutiveFailures >= 4
+          ? ServiceStatus.outage
+          : ServiceStatus.degraded;
       _activeIncident = ServiceIncident(
         title: 'We are investigating a technical issue',
-        description: 'Some features may take longer than usual to load while our team investigates.',
+        description:
+            'Some features may take longer than usual to load while our team investigates.',
         lastError: errStr,
         lastFailedOperation: operation,
         timestamp: now,
@@ -195,7 +201,9 @@ class ServiceHealthService extends ChangeNotifier {
     if (_isCheckingRemote) return;
 
     final now = DateTime.now();
-    if (!force && _lastRemoteCheckTime != null && now.difference(_lastRemoteCheckTime!).inMinutes < 15) {
+    if (!force &&
+        _lastRemoteCheckTime != null &&
+        now.difference(_lastRemoteCheckTime!).inMinutes < 15) {
       return;
     }
 
@@ -203,18 +211,22 @@ class ServiceHealthService extends ChangeNotifier {
     _lastRemoteCheckTime = now;
 
     try {
-      final client = HttpClient()..connectionTimeout = const Duration(seconds: 4);
+      final client = HttpClient()
+        ..connectionTimeout = const Duration(seconds: 4);
       final request = await client.getUrl(
         Uri.parse('https://status.supabase.com/api/v2/summary.json'),
       );
-      final response = await request.close().timeout(const Duration(seconds: 4));
+      final response = await request.close().timeout(
+        const Duration(seconds: 4),
+      );
 
       if (response.statusCode == 200) {
         final body = await response.transform(utf8.decoder).join();
         final data = jsonDecode(body) as Map<String, dynamic>;
 
         final statusMap = data['status'] as Map<String, dynamic>?;
-        final indicator = statusMap?['indicator']?.toString().toLowerCase() ?? 'none';
+        final indicator =
+            statusMap?['indicator']?.toString().toLowerCase() ?? 'none';
 
         final incidents = (data['incidents'] as List<dynamic>?) ?? [];
 
@@ -226,7 +238,8 @@ class ServiceHealthService extends ChangeNotifier {
             final impact = (inc['impact']?.toString() ?? '').toLowerCase();
 
             // Exclude backend developer/management portal incidents (do not impact mobile client)
-            final isDevOpsOnly = name.contains('mgmt api') ||
+            final isDevOpsOnly =
+                name.contains('mgmt api') ||
                 name.contains('management api') ||
                 name.contains('branching') ||
                 name.contains('billing') ||
@@ -258,8 +271,10 @@ class ServiceHealthService extends ChangeNotifier {
         final isDegraded = indicator == 'minor' || activeClientIncident != null;
 
         if (isMajorOutage || isDegraded) {
-          final isCritical = isMajorOutage ||
-              (activeClientIncident?['impact']?.toString().toLowerCase() == 'critical');
+          final isCritical =
+              isMajorOutage ||
+              (activeClientIncident?['impact']?.toString().toLowerCase() ==
+                  'critical');
 
           _status = isCritical ? ServiceStatus.outage : ServiceStatus.degraded;
           _activeIncident = ServiceIncident(
@@ -273,7 +288,8 @@ class ServiceHealthService extends ChangeNotifier {
             source: IncidentSource.remoteCloudStatus,
           );
           notifyListeners();
-        } else if (_status != ServiceStatus.operational && _activeIncident?.source == IncidentSource.remoteCloudStatus) {
+        } else if (_status != ServiceStatus.operational &&
+            _activeIncident?.source == IncidentSource.remoteCloudStatus) {
           // Cloud incident resolved or irrelevant to mobile runtime
           _status = ServiceStatus.operational;
           _activeIncident = null;
@@ -317,7 +333,8 @@ class ServiceHealthService extends ChangeNotifier {
       return DiagnosticResult(
         isHealthy: true,
         latencyMs: _lastPingLatencyMs,
-        message: 'Connection verified: Response latency is ${_lastPingLatencyMs}ms',
+        message:
+            'Connection verified: Response latency is ${_lastPingLatencyMs}ms',
       );
     } catch (e) {
       sw.stop();
@@ -326,7 +343,8 @@ class ServiceHealthService extends ChangeNotifier {
       _status = ServiceStatus.degraded;
       _activeIncident = ServiceIncident(
         title: 'We are investigating a technical issue',
-        description: 'Connection probe failed ($latency ms). Database unreachable.',
+        description:
+            'Connection probe failed ($latency ms). Database unreachable.',
         lastError: e.toString(),
         lastFailedOperation: 'Diagnostic Ping',
         timestamp: DateTime.now(),

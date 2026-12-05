@@ -14,6 +14,7 @@ import '../../../../services/service_health_service.dart';
 import '../../../../services/subscription_service.dart';
 import '../../../../components/service_status_sheet.dart';
 import '../../../../widgets/haptic_buttons.dart';
+import '../widgets/settings_sos_tile.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -280,6 +281,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/commitment'),
           ),
+          const SettingsSosTile(),
 
           const SizedBox(height: 48),
 

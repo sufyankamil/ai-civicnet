@@ -265,7 +265,9 @@ class NotificationService {
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         matchDateTimeComponents: DateTimeComponents.time,
       );
-      logger.i('✅ Daily check-in notification scheduled (inexact) at ~11:00 AM');
+      logger.i(
+        '✅ Daily check-in notification scheduled (inexact) at ~11:00 AM',
+      );
     } catch (e) {
       logger.e('❌ Failed to schedule daily notification: $e');
     }

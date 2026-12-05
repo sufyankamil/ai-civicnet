@@ -20,9 +20,9 @@ class AppColors {
   ); // Softer, more readable violet
   static const Color secondaryDark = Color(0xFFE0D4FF); // Very pale lavender
   static const Color accentDark = Color(0xFFFF9E9E); // Softer Red
-  static const Color backgroundDark = Color(0xFF0F0E17); // Deeper purple-black
-  static const Color surfaceDark = Color(0xFF161622); // Card surface
-  static const Color surfaceVariantDark = Color(0xFF232232); // For inputs/chips
+  static const Color backgroundDark = Color(0xFF1A1928); // Soft deep violet
+  static const Color surfaceDark = Color(0xFF252438); // Card surface
+  static const Color surfaceVariantDark = Color(0xFF312F48); // For inputs/chips
   static const Color textPrimaryDark = Color(
     0xFFF9F9FB,
   ); // Off-white for less eye strain
@@ -118,6 +118,15 @@ class AppTheme {
       primaryColor: AppColors.primaryDark,
       scaffoldBackgroundColor: AppColors.backgroundDark,
       cardColor: AppColors.surfaceDark,
+      // A soft outline so cards read as separate layers on the dark background.
+      cardTheme: CardThemeData(
+        color: AppColors.surfaceDark,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+        ),
+      ),
       fontFamily: 'Poppins',
       colorScheme: const ColorScheme.dark(
         primary: AppColors.primaryDark,

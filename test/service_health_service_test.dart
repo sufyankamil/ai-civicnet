@@ -28,8 +28,14 @@ void main() {
       expect(service.status, equals(ServiceStatus.degraded));
       expect(service.hasActiveIncident, isTrue);
       expect(service.shouldShowBanner, isTrue);
-      expect(service.activeIncident?.title, contains('We are investigating a technical issue'));
-      expect(service.activeIncident?.lastFailedOperation, equals('GET /help_requests'));
+      expect(
+        service.activeIncident?.title,
+        contains('We are investigating a technical issue'),
+      );
+      expect(
+        service.activeIncident?.lastFailedOperation,
+        equals('GET /help_requests'),
+      );
     });
 
     test('User can dismiss banner and restore it', () {

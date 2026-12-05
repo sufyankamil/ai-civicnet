@@ -10,6 +10,7 @@ import '../../../../models/models.dart' as legacy;
 import '../../../../services/logger_service.dart';
 import '../../../../features/assets/presentation/viewmodels/assets_viewmodel.dart';
 import '../../../../features/assets/models/asset.dart' as asset_models;
+import '../../../../components/app_confirm_dialog.dart';
 import '../../../../components/primary_button.dart';
 import '../../../../components/rating_dialog.dart';
 import '../../../../services/toast_service.dart';
@@ -411,25 +412,14 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
 
   Future<void> _confirmCompletion(legacy.RequestApplication app) async {
     Navigator.pop(context);
-    bool confirm =
-        await showAdaptiveDialog(
-          context: context,
-          builder: (context) => AlertDialog.adaptive(
-            title: const Text('Confirm Completion'),
-            content: Text('Mark as completed by ${app.applicantName}?'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(context, true),
-                child: const Text('Confirm'),
-              ),
-            ],
-          ),
-        ) ??
-        false;
+    final confirm = await showAppConfirmDialog(
+      context,
+      title: 'Confirm Completion',
+      message: 'Mark as completed by ${app.applicantName}?',
+      confirmLabel: 'Confirm',
+      cancelLabel: 'Cancel',
+      icon: Icons.task_alt_rounded,
+    );
     if (!confirm) return;
 
     try {
@@ -478,27 +468,18 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
     );
   }
 
-  void _showDeleteConfirmationDialog() {
-    showAdaptiveDialog(
-      context: context,
-      builder: (context) => AlertDialog.adaptive(
-        title: const Text('Delete Request'),
-        content: const Text('Are you sure?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _deleteRequest();
-            },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
-          ),
-        ],
-      ),
+  Future<void> _showDeleteConfirmationDialog() async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: l10n.deleteRequestTitle,
+      message: l10n.deleteRequestMessage,
+      confirmLabel: l10n.delete,
+      cancelLabel: l10n.cancel,
+      destructive: true,
+      icon: Icons.delete_outline_rounded,
     );
+    if (confirmed && mounted) _deleteRequest();
   }
 
   Future<void> _deleteRequest() async {

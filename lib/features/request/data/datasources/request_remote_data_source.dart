@@ -103,19 +103,23 @@ class RequestRemoteDataSourceImpl implements RequestRemoteDataSource {
         categoryStr,
       );
 
-      await supabaseClient.from('help_requests').insert({
-        'requester_id': userId,
-        'title': request.title,
-        'description': request.description,
-        'category': categoryStr,
-        'urgency': request.urgency.toString().split('.').last,
-        'lat': request.lat,
-        'lng': request.lng,
-        'location_name': request.locationName,
-        'embedding': embedding, // Save the vector
-        'created_at': DateTime.now().toUtc().toIso8601String(),
-        'status': 'open',
-      }).withServerTimeout(10, 'POST /help_requests').trackHealth(operation: 'POST /help_requests');
+      await supabaseClient
+          .from('help_requests')
+          .insert({
+            'requester_id': userId,
+            'title': request.title,
+            'description': request.description,
+            'category': categoryStr,
+            'urgency': request.urgency.toString().split('.').last,
+            'lat': request.lat,
+            'lng': request.lng,
+            'location_name': request.locationName,
+            'embedding': embedding, // Save the vector
+            'created_at': DateTime.now().toUtc().toIso8601String(),
+            'status': 'open',
+          })
+          .withServerTimeout(10, 'POST /help_requests')
+          .trackHealth(operation: 'POST /help_requests');
     } catch (e) {
       throw ServerException(e.toString());
     }

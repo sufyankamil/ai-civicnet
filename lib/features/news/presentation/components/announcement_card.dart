@@ -1,3 +1,4 @@
+import '../../../../components/app_confirm_dialog.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -501,23 +502,14 @@ class AnnouncementCard extends StatelessWidget {
   }
 
   Future<void> _handleDelete(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.deleteAnnouncementTitle),
-        content: Text(AppLocalizations.of(context)!.deleteAnnouncementContent),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(AppLocalizations.of(context)!.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: Text(AppLocalizations.of(context)!.delete),
-          ),
-        ],
-      ),
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: AppLocalizations.of(context)!.deleteAnnouncementTitle,
+      message: AppLocalizations.of(context)!.deleteAnnouncementContent,
+      confirmLabel: AppLocalizations.of(context)!.delete,
+      cancelLabel: AppLocalizations.of(context)!.cancel,
+      destructive: true,
+      icon: Icons.delete_outline_rounded,
     );
 
     if (confirmed == true) {

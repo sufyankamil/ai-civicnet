@@ -1,3 +1,4 @@
+import '../../../../components/app_confirm_dialog.dart';
 import '../../../../components/pro_badge.dart';
 import 'package:flutter/material.dart' hide Badge;
 import '../../../../widgets/adaptive_content_frame.dart';
@@ -850,20 +851,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                           context,
                         )!.verifiedLeaderStatus,
                         onTap: () {
-                          showAdaptiveDialog(
-                            context: context,
-                            builder: (context) => AlertDialog.adaptive(
-                              title: const Text('Verified Leader'),
-                              content: const Text(
+                          showAppInfoDialog(
+                            context,
+                            title: 'Verified Leader',
+                            message:
                                 'Congratulations! You are a verified community leader. You can now post official news announcements to the community feed.',
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () => Navigator.pop(context),
-                                  child: const Text('Awesome'),
-                                ),
-                              ],
-                            ),
+                            buttonLabel: 'Awesome',
+                            icon: Icons.verified_rounded,
                           );
                         },
                         isDark: isDark,
@@ -899,21 +893,14 @@ class _ProfileScreenState extends State<ProfileScreen>
                           iconColor: Colors.redAccent,
                           label: 'Application Limit Reached',
                           onTap: () {
-                            showAdaptiveDialog(
-                              context: context,
-                              builder: (context) => AlertDialog.adaptive(
-                                title: const Text('Application Limit'),
-                                content: Text(
+                            showAppInfoDialog(
+                              context,
+                              title: 'Application Limit',
+                              message:
                                   'Your application has been declined 3 times. To ensure quality, there is a 30-day waiting period.\n\n'
                                   'You can reapply in $daysLeft ${daysLeft == 1 ? 'day' : 'days'} (on ${end.day}/${end.month}/${end.year}).',
-                                ),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Navigator.pop(context),
-                                    child: const Text('Got it'),
-                                  ),
-                                ],
-                              ),
+                              buttonLabel: 'Got it',
+                              icon: Icons.timer_outlined,
                             );
                           },
                           isDark: isDark,
@@ -956,35 +943,16 @@ class _ProfileScreenState extends State<ProfileScreen>
                   label: AppLocalizations.of(context)!.logout,
                   labelColor: Colors.red,
                   onTap: () async {
-                    final confirmed = await showAdaptiveDialog<bool>(
-                      context: context,
-                      builder: (ctx) => AlertDialog.adaptive(
-                        title: Text(
-                          AppLocalizations.of(context)!.logoutConfirm,
-                        ),
-                        content: Text(
-                          AppLocalizations.of(context)!.logoutDescription,
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(ctx, false),
-                            child: Text(AppLocalizations.of(context)!.cancel),
-                          ),
-                          TextButton(
-                            onPressed: () => Navigator.pop(ctx, true),
-                            style: TextButton.styleFrom(
-                              foregroundColor: Colors.red,
-                            ),
-                            child: Text(
-                              AppLocalizations.of(context)!.logout,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    final confirmed = await showAppConfirmDialog(
+                      context,
+                      title: AppLocalizations.of(context)!.logoutConfirm,
+                      message: AppLocalizations.of(context)!.logoutDescription,
+                      confirmLabel: AppLocalizations.of(context)!.logout,
+                      cancelLabel: AppLocalizations.of(context)!.cancel,
+                      destructive: true,
+                      icon: Icons.logout_rounded,
                     );
+
                     if (confirmed == true) {
                       await SupabaseService().signOut();
                       if (context.mounted) context.go('/login');

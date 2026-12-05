@@ -1,6 +1,6 @@
+import '../../../../components/app_confirm_dialog.dart';
 import 'dart:ui';
 import '../../../../widgets/adaptive_content_frame.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:timeago/timeago.dart' as timeago;
@@ -753,30 +753,14 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
 
   Future<void> _confirmResetSession(bool isDark) async {
     AppHaptic.mediumImpact();
-    final confirm = await showAdaptiveDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog.adaptive(
-        title: const Text('Start New Chat?'),
-        content: const Text(
+    final confirm = await showAppConfirmDialog(
+      context,
+      title: 'Start New Chat?',
+      message:
           'This will archive your current support session and start a fresh conversation with the AI assistant.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text(
-              'Start Fresh',
-              style: TextStyle(
-                color: AppColors.primaryLight,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
+      confirmLabel: 'Start Fresh',
+      cancelLabel: 'Cancel',
+      icon: Icons.chat_bubble_outline_rounded,
     );
 
     if (confirm == true) {
@@ -786,44 +770,19 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
 
   Future<bool> _onWillPop() async {
     AppHaptic.lightImpact();
-    final result = await showAdaptiveDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog.adaptive(
-        title: const Text('Exit Support?'),
-        content: const Text(
+    final result = await showAppConfirmDialog(
+      context,
+      title: 'Exit Support?',
+      message:
           'Do you want to close this session? Your conversation history remains securely saved in your account.',
-        ),
-        actions: [
-          if (Theme.of(context).platform == TargetPlatform.iOS) ...[
-            CupertinoDialogAction(
-              child: const Text('Stay'),
-              onPressed: () => Navigator.of(context).pop(false),
-            ),
-            CupertinoDialogAction(
-              isDestructiveAction: true,
-              onPressed: () {
-                _viewModel.closeSession();
-                Navigator.of(context).pop(true);
-              },
-              child: const Text('Exit'),
-            ),
-          ] else ...[
-            TextButton(
-              child: const Text('Stay'),
-              onPressed: () => Navigator.of(context).pop(false),
-            ),
-            TextButton(
-              onPressed: () {
-                _viewModel.closeSession();
-                Navigator.of(context).pop(true);
-              },
-              child: const Text('Exit', style: TextStyle(color: Colors.red)),
-            ),
-          ],
-        ],
-      ),
+      confirmLabel: 'Exit',
+      cancelLabel: 'Stay',
+      destructive: true,
+      icon: Icons.logout_rounded,
     );
-    return result ?? false;
+    if (result) _viewModel.closeSession();
+
+    return result;
   }
 }
 

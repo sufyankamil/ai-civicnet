@@ -1,3 +1,4 @@
+import '../../../../components/app_confirm_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -83,20 +84,14 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
   }
 
   void _showEmailFallback() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Contact Support'),
-        content: const SelectableText(
+    showAppInfoDialog(
+      context,
+      title: 'Contact Support',
+      message:
           'civicnet.app@gmail.com\n\nTap and hold to copy this address, then send us an email.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('OK'),
-          ),
-        ],
-      ),
+      buttonLabel: 'OK',
+      icon: Icons.mail_outline_rounded,
+      selectable: true,
     );
   }
 

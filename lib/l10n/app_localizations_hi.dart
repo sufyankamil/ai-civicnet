@@ -585,6 +585,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get delete => 'हटाएं';
 
   @override
+  String get deleteRequestTitle => 'इस अनुरोध को हटाएं?';
+
+  @override
+  String get deleteRequestMessage =>
+      'यह सभी के लिए हट जाएगा, उन लोगों के लिए भी जिन्होंने मदद की पेशकश की थी। इसे वापस नहीं किया जा सकता।';
+
+  @override
   String get deleteAnnouncementTitle => 'घोषणा हटाएं?';
 
   @override
@@ -1155,6 +1162,20 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get sosDisclaimer =>
       'CivicNet आपको पड़ोसियों से जोड़ता है। यह आपातकालीन सेवा नहीं है, और किसी के जवाब देने की गारंटी नहीं है।';
+
+  @override
+  String get sosCautionTitle => 'सावधानी से उपयोग करें';
+
+  @override
+  String get sosCautionBody =>
+      'SOS केवल वास्तविक आपात स्थितियों के लिए है। आप अपने कार्यों के लिए स्वयं ज़िम्मेदार हैं, और दुरुपयोग करने पर आपका खाता निलंबित किया जा सकता है।';
+
+  @override
+  String get settingsSosTitle => 'आपातकालीन SOS';
+
+  @override
+  String get settingsSosSubtitle =>
+      'आपात स्थिति में पास के मददगारों को अलर्ट करें';
 
   @override
   String get sosNoteLabel => 'क्या हो रहा है? (वैकल्पिक)';

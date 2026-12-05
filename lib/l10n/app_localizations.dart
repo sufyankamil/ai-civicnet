@@ -1160,6 +1160,18 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete;
 
+  /// No description provided for @deleteRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this request?'**
+  String get deleteRequestTitle;
+
+  /// No description provided for @deleteRequestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed for everyone, including anyone who offered to help. This cannot be undone.'**
+  String get deleteRequestMessage;
+
   /// No description provided for @deleteAnnouncementTitle.
   ///
   /// In en, this message translates to:
@@ -2191,6 +2203,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'CivicNet connects you with neighbors. It is not an emergency service, and nobody is guaranteed to respond.'**
   String get sosDisclaimer;
+
+  /// No description provided for @sosCautionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use with caution'**
+  String get sosCautionTitle;
+
+  /// No description provided for @sosCautionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS is for real emergencies only. You are responsible for your actions, and misuse can get your account suspended.'**
+  String get sosCautionBody;
+
+  /// No description provided for @settingsSosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency SOS'**
+  String get settingsSosTitle;
+
+  /// No description provided for @settingsSosSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert helpers near you in an emergency'**
+  String get settingsSosSubtitle;
 
   /// No description provided for @sosNoteLabel.
   ///

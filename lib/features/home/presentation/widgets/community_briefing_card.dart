@@ -55,14 +55,14 @@ class _CommunityBriefingCardState extends State<CommunityBriefingCard>
         curve: Curves.easeOutCubic,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(28),
-          color: isDark ? const Color(0xFF1E293B) : Colors.white,
+          color: isDark ? AppColors.surfaceDark : Colors.white,
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: isDark
                 ? [
-                    const Color(0xFF1E293B).withValues(alpha: 0.98),
-                    const Color(0xFF0F172A).withValues(alpha: 0.98),
+                    AppColors.surfaceVariantDark.withValues(alpha: 0.98),
+                    AppColors.surfaceDark.withValues(alpha: 0.98),
                   ]
                 : [
                     Colors.white.withValues(alpha: 0.98),
