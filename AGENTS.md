@@ -159,6 +159,11 @@ Newest first. Format:
 - Notes / gotchas:
 ```
 
+### 2026-12-14 — iOS: CocoaPods removed, Swift Package Manager only (#140)
+- What changed: `pod deintegrate`; deleted `ios/Podfile` and `Podfile.lock`; dropped the Pods-Runner includes from `ios/Flutter/{Debug,Release}.xcconfig`, the empty Pods group from the pbxproj and `Pods.xcodeproj` from the workspace; removed the `pod install` step from `testflight.yml`.
+- Key files: `ios/Flutter/*.xcconfig`, `ios/Runner.xcodeproj/project.pbxproj`, `ios/Runner.xcworkspace/contents.xcworkspacedata`, `.github/workflows/testflight.yml`.
+- Notes / gotchas: the Podfile's `PERMISSION_*` macros are gone. Under SPM, `permission_handler_apple` turns each permission on from its `NS*UsageDescription` key in `ios/Runner/Info.plist` (notifications is on by default), so a new permission needs its Info.plist key, and DerivedData cleared once since the manifest result is cached. Run `pod deintegrate` with `LANG=en_US.UTF-8` or it crashes on Ruby 4. Verified: debug and release `flutter build ios --no-codesign` with no CocoaPods warning; photo, camera/mic, speech and notification handlers are in the release binary. TestFlight workflow not run yet.
+
 ### 2026-12-14 — Chat: messages no longer vanish while sending (#144)
 - What changed: `ChatDetailScreen` called `getMessagesStream()` in `build`, so every rebuild (send, keyboard, long-press, setState) opened a new realtime stream and `StreamBuilder` showed its empty `initialData` until it reloaded: old messages vanished and came back. New `ConversationMessageFeed` (a `ValueNotifier<ConversationFeedState>`) opens the stream once per open screen, keeps the latest list, keeps the last list on stream errors, and is disposed with the screen. The screen uses a `ValueListenableBuilder` instead of the `StreamBuilder`.
 - Key files: `lib/features/chat/presentation/viewmodels/conversation_message_feed.dart`, `chat_detail_screen.dart`, `test/features/chat/conversation_message_feed_test.dart`.

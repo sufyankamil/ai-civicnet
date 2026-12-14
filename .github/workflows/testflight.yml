@@ -155,10 +155,6 @@ jobs:
       - name: Install Flutter dependencies
         run: flutter pub get
 
-      - name: Install CocoaPods
-        working-directory: ios
-        run: pod install
-
       - name: Build IPA
         run: |
           # Marketing version must stay above any App Store-approved train (90062/90186).
