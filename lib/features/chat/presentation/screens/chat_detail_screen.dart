@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 
 import '../../domain/entities/message_entity.dart';
 import '../viewmodels/chat_viewmodel.dart';
+import '../viewmodels/conversation_message_feed.dart';
 import '../../../../services/supabase_service.dart';
 
 import '../../../../services/toast_service.dart';
@@ -47,6 +48,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   final stt.SpeechToText _speech = stt.SpeechToText();
 
   final ChatViewModel _viewModel = Get.find<ChatViewModel>();
+  // Opened once: rebuilding must not restart the realtime stream.
+  late final ConversationMessageFeed _feed = ConversationMessageFeed(
+    () => _viewModel.getMessagesStream(widget.conversationId),
+  );
 
   bool _showSafetyWarning = true;
   bool _isListening = false;
@@ -62,6 +67,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   @override
   void initState() {
     super.initState();
+    _feed; // start listening right away
     _initSpeech();
     _checkBlockStatus();
     _viewModel.markConversationAsRead(widget.conversationId);
@@ -142,6 +148,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   void dispose() {
     // Clear active conversation
     NotificationService().activeConversationId = null;
+    _feed.dispose();
     _messageController.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -532,14 +539,12 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                 ),
               ),
             Expanded(
-              child: StreamBuilder<List<MessageEntity>>(
-                initialData: const [],
-                stream: _viewModel.getMessagesStream(widget.conversationId),
-                builder: (context, snapshot) {
+              child: ValueListenableBuilder<ConversationFeedState>(
+                valueListenable: _feed,
+                builder: (context, feed, _) {
                   return Obx(() {
-                    final serverMessages =
-                        snapshot.data ?? const <MessageEntity>[];
-                    if (snapshot.connectionState == ConnectionState.waiting &&
+                    final serverMessages = feed.messages;
+                    if (feed.isLoading &&
                         serverMessages.isEmpty &&
                         _viewModel.pendingMessages
                             .where(
