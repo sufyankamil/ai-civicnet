@@ -378,21 +378,13 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              Obx(
-                () => IconButton(
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  icon: _viewModel.isSending
-                      ? const SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CircularProgressIndicator.adaptive(
-                            strokeWidth: 2,
-                          ),
-                        )
-                      : const Icon(Icons.send, color: AppColors.primaryLight),
-                  onPressed: _viewModel.isSending ? null : _sendMessage,
-                ),
+              // Always enabled: sends queue up, and each bubble shows its own
+              // "Sending..." state.
+              IconButton(
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
+                icon: const Icon(Icons.send, color: AppColors.primaryLight),
+                onPressed: _sendMessage,
               ),
             ],
           ),
@@ -800,6 +792,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
       content,
     );
     if (!success && mounted) {
+      // Give the text back so it can be resent, unless something new was typed.
+      if (_messageController.text.trim().isEmpty) {
+        _messageController.text = content;
+      }
       ToastService.showError(context, 'Failed to send message.');
     }
   }
