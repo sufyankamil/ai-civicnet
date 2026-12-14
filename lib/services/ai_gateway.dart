@@ -60,8 +60,9 @@ class AiProxyResponse {
   final Map<String, dynamic> body;
 }
 
-typedef AiProxyInvoker =
-    Future<AiProxyResponse> Function(Map<String, dynamic> body);
+typedef AiProxyInvoker = Future<AiProxyResponse> Function(
+  Map<String, dynamic> body,
+);
 
 /// Transport between [AiService] and Gemini. The app never talks to Gemini
 /// directly, so the API key stays on the server.

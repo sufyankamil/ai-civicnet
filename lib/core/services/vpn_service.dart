@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:vpn_connection_detector/vpn_connection_detector.dart';
 
 class VpnService {

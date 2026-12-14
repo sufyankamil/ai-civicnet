@@ -10,7 +10,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:civic_net/features/home/presentation/viewmodels/home_viewmodel.dart';
 import 'package:civic_net/features/chat/presentation/viewmodels/chat_viewmodel.dart';
 import 'package:go_router/go_router.dart';
+
 import '../core/routes/app_router.dart';
+
 import 'dart:io';
 
 @pragma('vm:entry-point')
@@ -52,6 +54,10 @@ class FirebaseService {
       var token = knownToken;
       if (token == null) {
         if (Platform.isIOS && await _messaging.getAPNSToken() == null) return;
+        // FCM token kept on purpose: register()/onRegistered return a Firebase
+        // Installation ID, and the notify-* edge functions send to FCM tokens.
+        // Migrate both together (issue #138).
+        // ignore: deprecated_member_use
         token = await _messaging.getToken();
       }
       await DeviceTokenService.shared.sync(
@@ -198,6 +204,10 @@ class FirebaseService {
         }
 
         if (canGetToken) {
+          // FCM token kept on purpose: register()/onRegistered return a Firebase
+          // Installation ID, and the notify-* edge functions send to FCM tokens.
+          // Migrate both together (issue #138).
+          // ignore: deprecated_member_use
           String? token = await _messaging.getToken();
           logger.i('FCM Token: $token');
           await _syncDeviceToken(token);
@@ -209,6 +219,10 @@ class FirebaseService {
         );
       }
 
+      // FCM token kept on purpose: register()/onRegistered return a Firebase
+      // Installation ID, and the notify-* edge functions send to FCM tokens.
+      // Migrate both together (issue #138).
+      // ignore: deprecated_member_use
       _messaging.onTokenRefresh.listen(_syncDeviceToken);
 
       // Handle foreground messages

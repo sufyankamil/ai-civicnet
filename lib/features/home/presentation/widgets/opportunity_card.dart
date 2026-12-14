@@ -1,6 +1,8 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../theme/app_theme.dart';
 import '../../../request/domain/entities/help_request_entity.dart';
 import '../../../../widgets/haptic_buttons.dart';
@@ -149,8 +151,7 @@ class _OpportunityCardState extends State<OpportunityCard>
                                     color: Colors.white,
                                     letterSpacing: -0.5,
                                   ),
-                                  maxLines:
-                                      1, // Fixed line count for carousel consistency
+                                  maxLines: 1, // Fixed line count for carousel consistency
                                   overflow: TextOverflow.ellipsis,
                                 ),
                                 const SizedBox(height: 8),
@@ -161,8 +162,7 @@ class _OpportunityCardState extends State<OpportunityCard>
                                     height: 1.4,
                                     color: Colors.white.withValues(alpha: 0.7),
                                   ),
-                                  maxLines:
-                                      1, // Fixed line count for carousel consistency
+                                  maxLines: 1, // Fixed line count for carousel consistency
                                   overflow: TextOverflow.ellipsis,
                                 ),
                                 const SizedBox(height: 20),

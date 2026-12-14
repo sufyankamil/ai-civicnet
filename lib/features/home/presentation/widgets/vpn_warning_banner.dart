@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../widgets/haptic_buttons.dart';
 
@@ -45,8 +46,7 @@ class VpnWarningBanner extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: const Icon(
-              Icons
-                  .vignette_rounded, // Using vignette as a proxy for VPN/Shield if no better one
+              Icons.vignette_rounded, // Using vignette as a proxy for VPN/Shield if no better one
               color: Colors.orange,
               size: 20,
             ),

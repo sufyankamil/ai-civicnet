@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
+
 import '../../../../../features/assets/widgets/asset_card.dart';
 import '../../../../../features/assets/models/asset.dart' as asset_models;
 

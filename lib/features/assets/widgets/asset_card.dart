@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../components/glass_card.dart';
 import '../../../components/animated_glow_border.dart';
 import '../../../models/models.dart';

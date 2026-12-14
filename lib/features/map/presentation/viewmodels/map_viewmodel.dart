@@ -1,7 +1,9 @@
 import 'dart:math' show cos, asin, sqrt;
+
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+
 import '../../../../services/supabase_service.dart';
 import '../../../../services/logger_service.dart';
 

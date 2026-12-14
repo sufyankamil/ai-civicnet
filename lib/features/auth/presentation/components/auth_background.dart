@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AuthBackground extends StatelessWidget {
   final Widget child;
@@ -41,9 +41,8 @@ class AuthBackground extends StatelessWidget {
           top: -100,
           right: -100,
           child: _AuraOrb(
-            color: const Color(
-              0xFF6366F1,
-            ).withValues(alpha: isDark ? 0.15 : 0.08),
+            color: const Color(0xFF6366F1)
+                .withValues(alpha: isDark ? 0.15 : 0.08),
             size: 400,
           ),
         ),
@@ -51,9 +50,8 @@ class AuthBackground extends StatelessWidget {
           bottom: -150,
           left: -150,
           child: _AuraOrb(
-            color: const Color(
-              0xFF8B5CF6,
-            ).withValues(alpha: isDark ? 0.15 : 0.08),
+            color: const Color(0xFF8B5CF6)
+                .withValues(alpha: isDark ? 0.15 : 0.08),
             size: 500,
           ),
         ),

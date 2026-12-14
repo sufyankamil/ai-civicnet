@@ -1,10 +1,13 @@
 import 'dart:io';
+
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../services/logger_service.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 class VersionService {
   static const String _kLastNotifiedVersionKey = 'last_notified_version';
@@ -171,20 +174,17 @@ class AppUpdates {
   static List<UpdateNote> get currentUpdates => [
     UpdateNote(
       title: 'CivicNet Pro',
-      description:
-          "Try Pro free for 7 days for more AI help. Requests and events stay free for everyone.",
+      description: "Try Pro free for 7 days for more AI help. Requests and events stay free for everyone.",
       icon: Icons.workspace_premium_rounded,
     ),
     UpdateNote(
       title: 'Greetings for the Gulf',
-      description:
-          "National Day greetings now show for the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Pick your country in Edit Profile.",
+      description: "National Day greetings now show for the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Pick your country in Edit Profile.",
       icon: Icons.celebration_rounded,
     ),
     UpdateNote(
       title: 'Easier on the eyes',
-      description:
-          "Dark mode is lighter, with clearer cards, so it is easier to read and move around.",
+      description: "Dark mode is lighter, with clearer cards, so it is easier to read and move around.",
       icon: Icons.dark_mode_rounded,
     ),
   ];

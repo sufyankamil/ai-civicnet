@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:shimmer/shimmer.dart';
+
 import '../../../../../models/models.dart' as legacy;
 import '../../../../../widgets/haptic_buttons.dart';
 import '../../../../../theme/app_theme.dart';

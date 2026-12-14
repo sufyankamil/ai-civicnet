@@ -9,7 +9,7 @@ import 'package:civic_net/features/sos/presentation/screens/sos_waiting_screen.d
 import 'package:civic_net/features/sos/presentation/viewmodels/sos_viewmodel.dart';
 import 'package:civic_net/features/sos/presentation/widgets/hold_to_confirm_button.dart';
 import 'package:civic_net/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 

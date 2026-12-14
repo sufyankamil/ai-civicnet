@@ -1,6 +1,8 @@
 import 'dart:math' show cos, sin, sqrt, asin;
+
 import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart'; // For compute
+
 import '../../../../core/errors/exceptions.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../services/cache_service.dart';

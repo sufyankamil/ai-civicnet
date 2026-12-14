@@ -1,6 +1,8 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../theme/app_theme.dart';
 import '../../../request/domain/entities/help_request_entity.dart';
 import '../../../../widgets/haptic_buttons.dart';
@@ -43,9 +45,8 @@ class AiMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
         horizontalPadding,
         16.0,
       ),
-      color: Theme.of(context).scaffoldBackgroundColor.withValues(
-        alpha: t > 0.5 ? (t - 0.5) * 2 : 0.0,
-      ),
+      color: Theme.of(context).scaffoldBackgroundColor
+          .withValues(alpha: t > 0.5 ? (t - 0.5) * 2 : 0.0),
       child: AppHaptic(
         onTap: () => context.push('/request/${request.id}'),
         child: Container(

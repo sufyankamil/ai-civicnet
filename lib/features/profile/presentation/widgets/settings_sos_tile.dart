@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/feature_flags.dart';
@@ -8,7 +8,7 @@ import '../../../../l10n/app_localizations.dart';
 /// is switched on (`SOS_ENABLED=true`). Settings only knows the route, not the
 /// SOS feature, so the features stay decoupled.
 class SettingsSosTile extends StatelessWidget {
-  const SettingsSosTile({super.key, bool? enabled}) : _enabled = enabled;
+  const SettingsSosTile({super.key, this._enabled});
 
   final bool? _enabled;
 

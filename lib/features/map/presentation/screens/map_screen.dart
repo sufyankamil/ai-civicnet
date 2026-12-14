@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../theme/app_theme.dart';
 import '../../../../widgets/haptic_buttons.dart';
 import '../../../../models/models.dart';
@@ -205,9 +206,8 @@ class MapScreen extends StatelessWidget {
             child: Text(
               'Search area...',
               style: TextStyle(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
+                color: Theme.of(context).colorScheme.onSurfaceVariant
+                    .withValues(alpha: 0.7),
               ),
             ),
           ),

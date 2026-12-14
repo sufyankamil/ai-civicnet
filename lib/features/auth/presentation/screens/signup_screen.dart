@@ -1,20 +1,28 @@
 import 'package:flutter/foundation.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../../core/utils/legal_links.dart';
 
 import '../../../../components/custom_textfield.dart';
 import '../../../../components/primary_button.dart';
 import '../../../../components/social_login_button.dart';
+
 import 'package:get/get.dart';
+
 import '../viewmodels/auth_viewmodel.dart';
 import '../../../../components/social_icons.dart';
 import '../../../../services/toast_service.dart';
 import '../components/auth_background.dart';
 import '../../../profile/presentation/components/slide_fade_transition.dart';
+
 import 'dart:ui';
 
 class SignupScreen extends StatefulWidget {
@@ -201,22 +209,19 @@ class _SignupScreenState extends State<SignupScreen> {
                                   SlideFadeTransition(
                                     delay: const Duration(milliseconds: 450),
                                     child: CustomTextField(
-                                      hintText: AppLocalizations.of(
-                                        context,
-                                      )!.fullName,
+                                      hintText: AppLocalizations.of(context)!
+                                          .fullName,
                                       prefixIcon: Icons.person_outline,
                                       controller: _nameController,
                                       validator: (value) {
                                         if (value == null ||
                                             value.trim().isEmpty) {
-                                          return AppLocalizations.of(
-                                            context,
-                                          )!.enterName;
+                                          return AppLocalizations.of(context)!
+                                              .enterName;
                                         }
                                         if (value.trim().length < 3) {
-                                          return AppLocalizations.of(
-                                            context,
-                                          )!.nameTooShort;
+                                          return AppLocalizations.of(context)!
+                                              .nameTooShort;
                                         }
                                         return null;
                                       },
@@ -226,16 +231,14 @@ class _SignupScreenState extends State<SignupScreen> {
                                   SlideFadeTransition(
                                     delay: const Duration(milliseconds: 550),
                                     child: CustomTextField(
-                                      hintText: AppLocalizations.of(
-                                        context,
-                                      )!.emailAddress,
+                                      hintText: AppLocalizations.of(context)!
+                                          .emailAddress,
                                       prefixIcon: Icons.email_outlined,
                                       controller: _emailController,
                                       validator: (value) {
                                         if (value == null || value.isEmpty) {
-                                          return AppLocalizations.of(
-                                            context,
-                                          )!.enterEmail;
+                                          return AppLocalizations.of(context)!
+                                              .enterEmail;
                                         }
                                         return null;
                                       },
@@ -245,37 +248,31 @@ class _SignupScreenState extends State<SignupScreen> {
                                   SlideFadeTransition(
                                     delay: const Duration(milliseconds: 650),
                                     child: CustomTextField(
-                                      hintText: AppLocalizations.of(
-                                        context,
-                                      )!.password,
+                                      hintText: AppLocalizations.of(context)!
+                                          .password,
                                       prefixIcon: Icons.lock_outline,
                                       obscureText: _obscurePassword,
                                       controller: _passwordController,
                                       validator: (value) {
                                         if (value == null || value.isEmpty) {
-                                          return AppLocalizations.of(
-                                            context,
-                                          )!.enterPasswordSignup;
+                                          return AppLocalizations.of(context)!
+                                              .enterPasswordSignup;
                                         }
                                         if (value.length < 8) {
-                                          return AppLocalizations.of(
-                                            context,
-                                          )!.passwordTooShort;
+                                          return AppLocalizations.of(context)!
+                                              .passwordTooShort;
                                         }
                                         if (!value.contains(RegExp(r'[A-Z]'))) {
-                                          return AppLocalizations.of(
-                                            context,
-                                          )!.passwordUppercase;
+                                          return AppLocalizations.of(context)!
+                                              .passwordUppercase;
                                         }
                                         if (!value.contains(RegExp(r'[a-z]'))) {
-                                          return AppLocalizations.of(
-                                            context,
-                                          )!.passwordLowercase;
+                                          return AppLocalizations.of(context)!
+                                              .passwordLowercase;
                                         }
                                         if (!value.contains(RegExp(r'[0-9]'))) {
-                                          return AppLocalizations.of(
-                                            context,
-                                          )!.passwordNumber;
+                                          return AppLocalizations.of(context)!
+                                              .passwordNumber;
                                         }
                                         return null;
                                       },
@@ -314,9 +311,8 @@ class _SignupScreenState extends State<SignupScreen> {
                                           width: 24,
                                           child: Checkbox(
                                             value: _acceptTerms,
-                                            activeColor: Theme.of(
-                                              context,
-                                            ).primaryColor,
+                                            activeColor: Theme.of(context)
+                                                .primaryColor,
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
                                                   BorderRadius.circular(6),
@@ -382,9 +378,8 @@ class _SignupScreenState extends State<SignupScreen> {
                                                     )!.termsAndConditions,
                                                     style: TextStyle(
                                                       fontSize: 12,
-                                                      color: Theme.of(
-                                                        context,
-                                                      ).primaryColor,
+                                                      color: Theme.of(context)
+                                                          .primaryColor,
                                                       fontWeight:
                                                           FontWeight.w600,
                                                       decoration: TextDecoration
@@ -404,9 +399,8 @@ class _SignupScreenState extends State<SignupScreen> {
                                     delay: const Duration(milliseconds: 850),
                                     child: Obx(
                                       () => PrimaryButton(
-                                        text: AppLocalizations.of(
-                                          context,
-                                        )!.signup,
+                                        text: AppLocalizations.of(context)!
+                                            .signup,
                                         isLoading: _authViewModel.isLoading,
                                         onPressed: _acceptTerms
                                             ? _handleSignup

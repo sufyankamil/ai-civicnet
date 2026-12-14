@@ -1,6 +1,6 @@
 import 'package:civic_net/features/sos/presentation/widgets/sos_caution_notice.dart';
 import 'package:civic_net/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

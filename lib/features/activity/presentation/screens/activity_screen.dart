@@ -1,10 +1,14 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:cached_network_image/cached_network_image.dart';
+
 import '../../../../models/models.dart';
 import '../../../../services/supabase_service.dart';
 import '../../../../components/help_request_card.dart';
@@ -58,9 +62,8 @@ class _ActivityScreenState extends State<ActivityScreen>
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
             child: AppBar(
-              backgroundColor: Theme.of(
-                context,
-              ).scaffoldBackgroundColor.withValues(alpha: 0.7),
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor
+                  .withValues(alpha: 0.7),
               elevation: 0,
               centerTitle: false,
               systemOverlayStyle: isDark

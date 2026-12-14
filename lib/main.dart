@@ -1,13 +1,17 @@
 import 'features/sos/di/sos_binding.dart';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import 'dart:async';
+
 import 'package:app_links/app_links.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+
 import 'theme/app_theme.dart';
 import 'services/theme_service.dart';
 import 'services/startup_service.dart';
@@ -30,8 +34,9 @@ import 'features/profile/di/profile_binding.dart';
 import 'features/assets/di/assets_binding.dart';
 import 'features/onboarding/presentation/screens/splash_screen.dart';
 import 'l10n/app_localizations.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+
 import 'package:timeago/timeago.dart' as timeago;
+
 import 'core/utils/adaptive_layout.dart';
 import 'core/utils/custom_timeago.dart';
 import 'widgets/adaptive_content_frame.dart';
@@ -243,9 +248,7 @@ class _CommunityHelpAppState extends State<CommunityHelpApp> {
         locale: themeService.locale,
         localizationsDelegates: const [
           AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
         ],
         supportedLocales: const [Locale('en'), Locale('hi')],
         routerConfig: _router,

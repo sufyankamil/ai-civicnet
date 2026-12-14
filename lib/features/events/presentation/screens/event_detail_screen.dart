@@ -1,12 +1,16 @@
 import '../../../../components/app_confirm_dialog.dart';
+
 import 'dart:ui';
+
 import '../../../../widgets/adaptive_content_frame.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../../services/supabase_service.dart';
 import '../../../../services/toast_service.dart';
 import '../../../../theme/app_theme.dart';
@@ -15,6 +19,7 @@ import '../viewmodels/events_viewmodel.dart';
 import '../../models/event_comment.dart';
 import '../../models/event.dart';
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:timeago/timeago.dart' as timeago;
 
 class EventDetailScreen extends StatelessWidget {
@@ -55,9 +60,8 @@ class EventDetailScreen extends StatelessWidget {
                   expandedHeight: 250,
                   pinned: true,
                   systemOverlayStyle: SystemUiOverlayStyle.light,
-                  backgroundColor: Theme.of(
-                    context,
-                  ).scaffoldBackgroundColor.withValues(alpha: 0.9),
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor
+                      .withValues(alpha: 0.9),
                   leading: HideOnSideStrip(
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -125,9 +129,8 @@ class EventDetailScreen extends StatelessWidget {
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) =>
                                 Container(
-                                  color: Theme.of(
-                                    context,
-                                  ).primaryColor.withValues(alpha: 0.1),
+                                  color: Theme.of(context).primaryColor
+                                      .withValues(alpha: 0.1),
                                   child: const Icon(
                                     Icons.map_rounded,
                                     size: 50,
@@ -143,9 +146,8 @@ class EventDetailScreen extends StatelessWidget {
                                 radius: 1.5,
                                 colors: [
                                   Theme.of(context).primaryColor,
-                                  Theme.of(
-                                    context,
-                                  ).primaryColor.withValues(alpha: 0.5),
+                                  Theme.of(context).primaryColor
+                                      .withValues(alpha: 0.5),
                                 ],
                               ),
                             ),
@@ -221,9 +223,8 @@ class EventDetailScreen extends StatelessWidget {
                                     ),
                                   ),
                                   child: Text(
-                                    AppLocalizations.of(
-                                      context,
-                                    )!.communityEvent.toUpperCase(),
+                                    AppLocalizations.of(context)!.communityEvent
+                                        .toUpperCase(),
                                     style: const TextStyle(
                                       color: AppColors.primaryLight,
                                       fontSize: 10,
@@ -308,9 +309,8 @@ class EventDetailScreen extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor.withValues(
-                                  alpha: isDark ? 0.4 : 0.6,
-                                ),
+                                color: Theme.of(context).cardColor
+                                    .withValues(alpha: isDark ? 0.4 : 0.6),
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
                                   color: Colors.grey.withValues(
@@ -361,9 +361,8 @@ class EventDetailScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          AppLocalizations.of(
-                                            context,
-                                          )!.communityMember,
+                                          AppLocalizations.of(context)!
+                                              .communityMember,
                                           style: TextStyle(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w600,
@@ -405,9 +404,8 @@ class EventDetailScreen extends StatelessWidget {
                       MediaQuery.of(context).padding.bottom + 20,
                     ),
                     decoration: BoxDecoration(
-                      color: Theme.of(
-                        context,
-                      ).scaffoldBackgroundColor.withValues(alpha: 0.8),
+                      color: Theme.of(context).scaffoldBackgroundColor
+                          .withValues(alpha: 0.8),
                       border: Border(
                         top: BorderSide(
                           color: Colors.white.withValues(alpha: 0.1),
@@ -422,9 +420,8 @@ class EventDetailScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              AppLocalizations.of(
-                                context,
-                              )!.membersCount(event.attendeeCount),
+                              AppLocalizations.of(context)!
+                                  .membersCount(event.attendeeCount),
                               style: const TextStyle(
                                 fontWeight: FontWeight.w900,
                                 fontSize: 18,
@@ -434,9 +431,8 @@ class EventDetailScreen extends StatelessWidget {
                             Text(
                               event.eventDate.isBefore(DateTime.now())
                                   ? AppLocalizations.of(context)!.peopleAttended
-                                  : AppLocalizations.of(
-                                      context,
-                                    )!.peopleAttending,
+                                  : AppLocalizations.of(context)!
+                                        .peopleAttending,
                               style: TextStyle(
                                 color: Colors.grey[500],
                                 fontWeight: FontWeight.w600,
@@ -496,16 +492,16 @@ class EventDetailScreen extends StatelessWidget {
                               alignment: Alignment.center,
                               child: Text(
                                 event.eventDate.isBefore(DateTime.now())
-                                    ? AppLocalizations.of(
-                                        context,
-                                      )!.eventEndedLabel.toUpperCase()
+                                    ? AppLocalizations.of(context)!
+                                          .eventEndedLabel
+                                          .toUpperCase()
                                     : (event.isUserAttending
-                                          ? AppLocalizations.of(
-                                              context,
-                                            )!.attendingLabel.toUpperCase()
-                                          : AppLocalizations.of(
-                                              context,
-                                            )!.rsvpNow.toUpperCase()),
+                                          ? AppLocalizations.of(context)!
+                                                .attendingLabel
+                                                .toUpperCase()
+                                          : AppLocalizations.of(context)!
+                                                .rsvpNow
+                                                .toUpperCase()),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w900,
                                   fontSize: 14,
@@ -545,9 +541,8 @@ class EventDetailScreen extends StatelessWidget {
     final content = Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       decoration: BoxDecoration(
-        color: Theme.of(
-          context,
-        ).cardColor.withValues(alpha: isDark ? 0.4 : 0.6),
+        color: Theme.of(context).cardColor
+            .withValues(alpha: isDark ? 0.4 : 0.6),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
           color: Colors.grey.withValues(alpha: isDark ? 0.05 : 0.1),
@@ -638,9 +633,8 @@ class EventDetailScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  AppLocalizations.of(
-                    context,
-                  )!.itemsCount(viewModel.comments.length),
+                  AppLocalizations.of(context)!
+                      .itemsCount(viewModel.comments.length),
                   style: TextStyle(
                     color: Colors.grey[500],
                     fontSize: 12,
@@ -770,9 +764,8 @@ class EventDetailScreen extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(
-          context,
-        ).cardColor.withValues(alpha: isDark ? 0.6 : 1.0),
+        color: Theme.of(context).cardColor
+            .withValues(alpha: isDark ? 0.6 : 1.0),
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(

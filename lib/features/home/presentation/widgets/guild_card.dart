@@ -1,5 +1,7 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../theme/app_theme.dart';
 import '../../../../widgets/haptic_buttons.dart';
@@ -121,9 +123,8 @@ class GuildCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          AppLocalizations.of(
-                            context,
-                          )!.membersCount(guild.memberCount),
+                          AppLocalizations.of(context)!
+                              .membersCount(guild.memberCount),
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,

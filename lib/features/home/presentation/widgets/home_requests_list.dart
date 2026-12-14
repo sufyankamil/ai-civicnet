@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../theme/app_theme.dart';
 import '../../../../components/request_card.dart';
@@ -74,12 +75,10 @@ class HomeRequestsList extends StatelessWidget {
 
         if (viewModel.fetchError) {
           title = 'Connection Issue';
-          description =
-              'We\'re having trouble reaching the server. Please check your internet and try again.';
+          description = 'We\'re having trouble reaching the server. Please check your internet and try again.';
         } else if (!viewModel.hasFetchedOnce) {
           title = 'Searching for neighbors...';
-          description =
-              'Connecting to your community. This might take a moment if the connection is slow.';
+          description = 'Connecting to your community. This might take a moment if the connection is slow.';
         }
         return Center(
           child: Padding(

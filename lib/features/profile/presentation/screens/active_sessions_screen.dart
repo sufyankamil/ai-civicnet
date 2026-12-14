@@ -1,10 +1,14 @@
 import '../../../../components/app_confirm_dialog.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../services/supabase_service.dart';
 import '../../../../theme/app_theme.dart';
 import '../../../../models/models.dart';
 import '../../../../components/app_loader.dart';
+
 import 'package:timeago/timeago.dart' as timeago;
+
 import '../../../../services/toast_service.dart';
 
 class ActiveSessionsScreen extends StatefulWidget {
@@ -287,8 +291,7 @@ class _ActiveSessionsScreenState extends State<ActiveSessionsScreen> {
     final confirmed = await showAppConfirmDialog(
       context,
       title: 'Secure Account?',
-      message:
-          'This will log out all other devices except this one. You will stay logged in here.',
+      message: 'This will log out all other devices except this one. You will stay logged in here.',
       confirmLabel: 'Log Out All',
       cancelLabel: 'Cancel',
       destructive: true,

@@ -1,4 +1,5 @@
 import 'device_token_service.dart';
+
 import 'dart:async';
 import 'dart:math' show cos, sin, sqrt, asin;
 import 'dart:io';
@@ -8,12 +9,15 @@ import 'package:geolocator/geolocator.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide User;
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import 'package:flutter/foundation.dart'; // For compute
+
 import '../models/models.dart';
+
 import 'package:civic_net/services/logger_service.dart';
 import 'package:civic_net/services/cache_service.dart';
 import 'package:civic_net/services/notification_service.dart';
 import 'package:civic_net/services/encryption_service.dart';
 import 'package:civic_net/services/ai_service.dart';
+
 import '../features/request/domain/entities/help_request_entity.dart';
 
 import '../features/events/models/event_comment.dart';
@@ -1950,9 +1954,8 @@ class SupabaseService {
       );
       return data.map((json) {
         final annId = json['id'] as String;
-        return Announcement.fromJson(
-          json,
-        ).copyWith(isVotedByMe: _userVotedIds.contains(annId));
+        return Announcement.fromJson(json)
+            .copyWith(isVotedByMe: _userVotedIds.contains(annId));
       }).toList();
     } catch (e) {
       logger.e('Error fetching announcements: $e');
@@ -1968,9 +1971,8 @@ class SupabaseService {
         .map(
           (data) => data.map((json) {
             final annId = json['id'] as String;
-            return Announcement.fromJson(
-              json,
-            ).copyWith(isVotedByMe: _userVotedIds.contains(annId));
+            return Announcement.fromJson(json)
+                .copyWith(isVotedByMe: _userVotedIds.contains(annId));
           }).toList(),
         );
   }

@@ -1,4 +1,5 @@
 import 'package:in_app_review/in_app_review.dart';
+
 import 'logger_service.dart';
 
 class RatingService {

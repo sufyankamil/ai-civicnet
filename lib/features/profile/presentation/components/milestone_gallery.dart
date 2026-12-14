@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'parallax_card.dart';
 import '../../models/user.dart';
 import '../../models/milestone_models.dart';

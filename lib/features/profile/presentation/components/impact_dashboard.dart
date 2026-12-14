@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'parallax_card.dart';
+
 import 'package:civic_net/features/profile/models/user.dart';
 import 'package:civic_net/theme/app_theme.dart';
 import 'package:civic_net/services/pdf_service.dart';
@@ -58,8 +60,7 @@ class _ImpactDashboardState extends State<ImpactDashboard> {
           SuccessAnimation.show(
             context,
             title: 'Community Pillar!',
-            subtitle:
-                'You have impacted 50+ neighbors. Your dedication is inspiring!',
+            subtitle: 'You have impacted 50+ neighbors. Your dedication is inspiring!',
             icon: Icons.workspace_premium_rounded,
           );
           prefs.setBool(key, true);
@@ -193,8 +194,7 @@ class _ImpactDashboardState extends State<ImpactDashboard> {
                   onPressed: () => SuccessAnimation.show(
                     context,
                     title: 'Community Pillar!',
-                    subtitle:
-                        'You have impacted 50+ neighbors. Your dedication is inspiring!',
+                    subtitle: 'You have impacted 50+ neighbors. Your dedication is inspiring!',
                     icon: Icons.workspace_premium_rounded,
                   ),
                   icon: const Icon(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A country a user can pick for regional updates. [code] is the ISO 3166-1
 /// alpha-2 code stored in `profiles.country_code` and used for the

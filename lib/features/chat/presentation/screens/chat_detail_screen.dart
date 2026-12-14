@@ -1,7 +1,10 @@
 import '../../../../components/app_confirm_dialog.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
-import 'package:flutter/cupertino.dart';
+
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:intl/intl.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -123,8 +126,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
               }
             });
           },
-          listenFor: const Duration(seconds: 30),
-          pauseFor: const Duration(seconds: 5),
+          listenOptions: stt.SpeechListenOptions(
+            listenFor: const Duration(seconds: 30),
+            pauseFor: const Duration(seconds: 5),
+          ),
         );
       }
     } else {
@@ -633,9 +638,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Text(
-                                      DateFormat(
-                                        'MMMM d, y',
-                                      ).format(message.createdAt),
+                                      DateFormat('MMMM d, y')
+                                          .format(message.createdAt),
                                       style: TextStyle(
                                         fontSize: 12,
                                         color: Colors.grey[600],

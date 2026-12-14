@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../theme/app_theme.dart';
 import '../../../../widgets/haptic_buttons.dart';
 import 'aura_ai_sheet.dart';
@@ -108,9 +109,8 @@ class _AuraFloatingOrbState extends State<AuraFloatingOrb>
                           border: Border.all(color: Colors.white, width: 1.2),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(
-                                0xFF10B981,
-                              ).withValues(alpha: 0.8),
+                              color: const Color(0xFF10B981)
+                                  .withValues(alpha: 0.8),
                               blurRadius: 4,
                             ),
                           ],

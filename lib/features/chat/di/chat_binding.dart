@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../../../../services/supabase_service.dart';
 import '../data/datasources/chat_remote_data_source.dart';
 import '../data/repositories/chat_repository_impl.dart';

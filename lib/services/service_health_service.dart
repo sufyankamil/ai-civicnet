@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'logger_service.dart';
 
 enum ServiceStatus { operational, degraded, outage }
@@ -165,8 +167,7 @@ class ServiceHealthService extends ChangeNotifier {
           : ServiceStatus.degraded;
       _activeIncident = ServiceIncident(
         title: 'We are investigating a technical issue',
-        description:
-            'Some features may take longer than usual to load while our team investigates.',
+        description: 'Some features may take longer than usual to load while our team investigates.',
         lastError: errStr,
         lastFailedOperation: operation,
         timestamp: now,

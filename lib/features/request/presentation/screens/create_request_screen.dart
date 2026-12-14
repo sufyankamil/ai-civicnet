@@ -1,9 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
+
 import 'package:go_router/go_router.dart';
+
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+
 import '../../../../components/custom_textfield.dart';
 import '../../../../components/primary_button.dart';
 import '../../domain/entities/help_request_entity.dart';
@@ -12,13 +17,18 @@ import '../viewmodels/request_viewmodel.dart';
 import '../../../../services/toast_service.dart';
 import '../../../../services/logger_service.dart';
 import '../../../../services/ai_service.dart';
+
 import 'dart:ui';
 import 'dart:io' show Platform;
+
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../../theme/app_theme.dart';
 import '../../../../widgets/haptic_buttons.dart';
+
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 import 'widgets/voice_task_sheet.dart';
 
 class CreateRequestScreen extends StatefulWidget {
@@ -293,9 +303,8 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
             child: AppBar(
-              backgroundColor: Theme.of(
-                context,
-              ).scaffoldBackgroundColor.withValues(alpha: 0.8),
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor
+                  .withValues(alpha: 0.8),
               elevation: 0,
               centerTitle: true,
               systemOverlayStyle: isDark
@@ -345,9 +354,8 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                           borderRadius: BorderRadius.circular(20),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(
-                                0xFF7B61FF,
-                              ).withValues(alpha: 0.35),
+                              color: const Color(0xFF7B61FF)
+                                  .withValues(alpha: 0.35),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -410,9 +418,8 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                 const SizedBox(height: 12),
                 Container(
                   decoration: BoxDecoration(
-                    color: Theme.of(
-                      context,
-                    ).cardColor.withValues(alpha: isDark ? 0.5 : 0.8),
+                    color: Theme.of(context).cardColor
+                        .withValues(alpha: isDark ? 0.5 : 0.8),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: Colors.grey.withValues(alpha: isDark ? 0.1 : 0.2),
@@ -428,9 +435,8 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                   child: Column(
                     children: [
                       CustomTextField(
-                        hintText: AppLocalizations.of(
-                          context,
-                        )!.requestTitleHint,
+                        hintText: AppLocalizations.of(context)!
+                            .requestTitleHint,
                         controller: _titleController,
                         validator: (v) {
                           if (v == null || v.isEmpty) return 'Required';
@@ -451,9 +457,8 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                         maxLines: 5,
                         style: const TextStyle(fontSize: 15),
                         decoration: InputDecoration(
-                          hintText: AppLocalizations.of(
-                            context,
-                          )!.requestDescriptionHint,
+                          hintText: AppLocalizations.of(context)!
+                              .requestDescriptionHint,
                           contentPadding: const EdgeInsets.all(16),
                           border: InputBorder.none,
                           enabledBorder: InputBorder.none,
@@ -767,14 +772,12 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: _urgencyColor(
-                      _selectedUrgency,
-                    ).withValues(alpha: 0.05),
+                    color: _urgencyColor(_selectedUrgency)
+                        .withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(
-                      color: _urgencyColor(
-                        _selectedUrgency,
-                      ).withValues(alpha: 0.1),
+                      color: _urgencyColor(_selectedUrgency)
+                          .withValues(alpha: 0.1),
                     ),
                   ),
                   child: Column(
@@ -795,9 +798,8 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                           max: 3,
                           divisions: 3,
                           activeColor: _urgencyColor(_selectedUrgency),
-                          inactiveColor: _urgencyColor(
-                            _selectedUrgency,
-                          ).withValues(alpha: 0.2),
+                          inactiveColor: _urgencyColor(_selectedUrgency)
+                              .withValues(alpha: 0.2),
                           onChanged: (val) {
                             setState(
                               () => _selectedUrgency =

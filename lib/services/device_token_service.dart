@@ -62,13 +62,11 @@ class SupabaseDeviceTokenBackend implements DeviceTokenBackend {
 /// It never throws: push targeting must not be able to break sign-in or startup.
 class DeviceTokenService {
   DeviceTokenService({
-    required DeviceTokenBackend backend,
+    required this._backend,
     required this.platform,
-    required Future<DeviceLocation?> Function() location,
+    required this._location,
     DateTime Function()? now,
-  }) : _backend = backend,
-       _location = location,
-       _now = now ?? DateTime.now;
+  }) : _now = now ?? DateTime.now;
 
   /// The app-wide instance, wired to Supabase and the device's location.
   static final DeviceTokenService shared = DeviceTokenService(

@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../components/primary_button.dart';
 import '../../../../services/pending_toast_service.dart';
 import '../../../../services/toast_service.dart';
 import '../../../../theme/app_theme.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 // ─── Flow step data (self-contained so no import needed) ────────────────────
@@ -80,20 +82,17 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     (
       icon: Icons.handshake_rounded,
       title: 'Request Help Nearby',
-      desc:
-          'Post a request for any task — errands, repairs, or emergencies. Your neighbours are here to help.',
+      desc: 'Post a request for any task — errands, repairs, or emergencies. Your neighbours are here to help.',
     ),
     (
       icon: Icons.volunteer_activism_rounded,
       title: 'Lend a Helping Hand',
-      desc:
-          'Browse local requests and assist your community. Earn trust and build a reputation as a top helper.',
+      desc: 'Browse local requests and assist your community. Earn trust and build a reputation as a top helper.',
     ),
     (
       icon: Icons.psychology_alt_rounded,
       title: 'AI-Powered Matching',
-      desc:
-          'Our smart AI connects you with the best helpers based on skills, location, and availability.',
+      desc: 'Our smart AI connects you with the best helpers based on skills, location, and availability.',
     ),
   ];
 
@@ -493,9 +492,8 @@ class _PacketPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final linePaint = Paint()
-      ..shader = LinearGradient(
-        colors: [from, to],
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
+      ..shader = LinearGradient(colors: [from, to])
+          .createShader(Rect.fromLTWH(0, 0, size.width, size.height))
       ..strokeWidth = 2
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;

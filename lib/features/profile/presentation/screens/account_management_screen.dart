@@ -1,8 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
-import 'package:flutter/cupertino.dart';
+
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../theme/app_theme.dart';
 import '../viewmodels/settings_controller.dart';
@@ -11,6 +14,7 @@ import '../../../../services/supabase_service.dart';
 import '../../../../services/toast_service.dart';
 import '../../../../components/custom_textfield.dart';
 import '../../../../models/models.dart';
+
 import 'package:shimmer/shimmer.dart';
 
 class AccountManagementScreen extends StatefulWidget {

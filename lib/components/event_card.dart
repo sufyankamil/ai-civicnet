@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -119,9 +119,8 @@ class EventCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          AppLocalizations.of(
-                            context,
-                          )!.postedBy(event.creatorName),
+                          AppLocalizations.of(context)!
+                              .postedBy(event.creatorName),
                           style: TextStyle(
                             fontSize: 12,
                             color: Colors.grey[600],
@@ -270,12 +269,10 @@ class EventCard extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(
                         isPast
-                            ? AppLocalizations.of(
-                                context,
-                              )!.attendedCount(event.attendeeCount)
-                            : AppLocalizations.of(
-                                context,
-                              )!.attendingCount(event.attendeeCount),
+                            ? AppLocalizations.of(context)!
+                                  .attendedCount(event.attendeeCount)
+                            : AppLocalizations.of(context)!
+                                  .attendingCount(event.attendeeCount),
                         style: TextStyle(
                           fontSize: 14,
                           color: Colors.grey[600],

@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../presentation/viewmodels/map_viewmodel.dart';
 
 class MapBinding extends Bindings {

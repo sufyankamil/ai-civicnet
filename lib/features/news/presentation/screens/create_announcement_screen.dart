@@ -1,7 +1,10 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
+
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:civic_net/services/supabase_service.dart';
 import 'package:civic_net/services/toast_service.dart';
 import 'package:civic_net/features/news/models/announcement.dart';
@@ -142,9 +145,8 @@ class _CreateAnnouncementScreenState extends State<CreateAnnouncementScreen> {
                 maxLines: 6,
                 style: TextStyle(fontSize: 14),
                 decoration: InputDecoration(
-                  hintText: AppLocalizations.of(
-                    context,
-                  )!.announcementContentHint,
+                  hintText: AppLocalizations.of(context)!
+                      .announcementContentHint,
                   filled: true,
                   fillColor: theme.colorScheme.surfaceContainerHighest
                       .withValues(alpha: 0.3),
@@ -220,9 +222,8 @@ class _CreateAnnouncementScreenState extends State<CreateAnnouncementScreen> {
                 style: TextStyle(fontSize: 14),
                 keyboardType: TextInputType.url,
                 decoration: InputDecoration(
-                  hintText: AppLocalizations.of(
-                    context,
-                  )!.announcementSourceHint,
+                  hintText: AppLocalizations.of(context)!
+                      .announcementSourceHint,
                   prefixIcon: Icon(
                     Icons.link_rounded,
                     color: theme.colorScheme.primary.withValues(alpha: 0.5),
