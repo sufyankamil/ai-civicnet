@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:get/get.dart';
 
 import '../../domain/usecases/chat_usecases.dart';
+import 'ordered_send_queue.dart';
 import '../../domain/entities/chat_conversation_entity.dart';
 import '../../domain/entities/message_entity.dart';
 import '../../domain/usecases/delete_message_usecase.dart';
@@ -33,6 +34,7 @@ class ChatViewModel extends GetxController {
       <ChatConversationEntity>[].obs;
   final RxBool _isLoading = false.obs;
   final RxBool _isSending = false.obs;
+  final OrderedSendQueue _sendQueue = OrderedSendQueue();
   RealtimeChannel? _messageSubscription;
   StreamSubscription? _authSubscription;
   final RxList<MessageEntity> _messages = <MessageEntity>[].obs;
@@ -60,6 +62,7 @@ class ChatViewModel extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    _sendQueue.addListener(() => _isSending.value = _sendQueue.inFlight > 0);
 
     _currentUserId = Supabase.instance.client.auth.currentUser?.id;
 
@@ -129,6 +132,7 @@ class ChatViewModel extends GetxController {
   void onClose() {
     _authSubscription?.cancel();
     _messageSubscription?.unsubscribe();
+    _sendQueue.dispose();
     super.onClose();
   }
 
@@ -207,7 +211,7 @@ class ChatViewModel extends GetxController {
     String content, {
     String type = 'text',
   }) async {
-    if (content.isEmpty || _isSending.value) return false;
+    if (content.isEmpty) return false;
 
     final userId = Supabase.instance.client.auth.currentUser?.id;
     if (userId == null) return false;
@@ -229,7 +233,6 @@ class ChatViewModel extends GetxController {
       isPending: true,
     );
     _pendingMessages.add(pending);
-    _isSending.value = true;
 
     final params = SendMessageParams(
       conversationId: conversationId,
@@ -237,14 +240,17 @@ class ChatViewModel extends GetxController {
       type: type,
       replyToId: replyToId,
     );
-    final result = await sendMessageUseCase(params);
-
-    _isSending.value = false;
-    return result.fold((failure) {
-      _pendingMessages.removeWhere((m) => m.id == tempId);
-      logger.e('Failed to send message: ${failure.message}');
-      return false;
-    }, (_) => true);
+    // Queued, not rejected: a second message sent while one is in flight
+    // goes out after it, in order.
+    final sent = await _sendQueue.add(() async {
+      final result = await sendMessageUseCase(params);
+      return result.fold((failure) {
+        logger.e('Failed to send message: ${failure.message}');
+        return false;
+      }, (_) => true);
+    });
+    if (!sent) _pendingMessages.removeWhere((m) => m.id == tempId);
+    return sent;
   }
 
   Future<bool> deleteMessage(String messageId) async {
