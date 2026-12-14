@@ -1,6 +1,8 @@
 import '../entities/chat_conversation_entity.dart';
 import '../entities/message_entity.dart';
+
 import 'package:dartz/dartz.dart';
+
 import '../../../../core/errors/failures.dart';
 
 abstract class ChatRepository {

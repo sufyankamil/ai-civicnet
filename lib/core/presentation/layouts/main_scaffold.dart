@@ -1,9 +1,11 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
 import 'package:get/get.dart';
+
 import '../../../features/chat/presentation/viewmodels/chat_viewmodel.dart';
 import '../../../theme/app_theme.dart';
 
@@ -179,14 +181,12 @@ class _MainScaffoldState extends State<MainScaffold> {
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(
-                        color: Theme.of(
-                          context,
-                        ).primaryColor.withValues(alpha: 0.12),
+                        color: Theme.of(context).primaryColor
+                            .withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: Theme.of(
-                            context,
-                          ).primaryColor.withValues(alpha: 0.2),
+                          color: Theme.of(context).primaryColor
+                              .withValues(alpha: 0.2),
                           width: 1,
                         ),
                       ),

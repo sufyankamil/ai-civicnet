@@ -1,5 +1,7 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../l10n/app_localizations.dart';
 
 class HomeSearchBar extends StatelessWidget {
@@ -24,9 +26,8 @@ class HomeSearchBar extends StatelessWidget {
       pinned: true,
       delegate: _PinnedHeaderDelegate(
         child: ColoredBox(
-          color: Theme.of(
-            context,
-          ).scaffoldBackgroundColor.withValues(alpha: 0.92),
+          color: Theme.of(context).scaffoldBackgroundColor
+              .withValues(alpha: 0.92),
           child: ClipRect(
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),

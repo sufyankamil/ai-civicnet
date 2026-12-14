@@ -1,7 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../components/custom_textfield.dart';
 import '../../../../components/primary_button.dart';
@@ -145,9 +148,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return AppLocalizations.of(
-                        context,
-                      )!.enterNewPasswordError;
+                      return AppLocalizations.of(context)!
+                          .enterNewPasswordError;
                     }
                     if (value.length < 6) {
                       return AppLocalizations.of(context)!.passwordLengthError;

@@ -1,4 +1,5 @@
 import '../../domain/entities/user_entity.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 class UserModel extends UserEntity {

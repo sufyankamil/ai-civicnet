@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:get/get.dart';
+
 import '../../../request/domain/entities/help_request_entity.dart';
 import '../../../request/domain/usecases/request_usecases.dart';
 import '../../../request/domain/entities/request_enums.dart' as domain;
@@ -8,6 +10,7 @@ import '../../../../services/supabase_service.dart';
 import '../../../../models/models.dart';
 import '../../../../services/logger_service.dart';
 import '../../../../services/ai_service.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeViewModel extends GetxController {
@@ -360,8 +363,7 @@ class HomeViewModel extends GetxController {
         if (Get.context != null) {
           Get.defaultDialog(
             title: 'Warning Issued',
-            middleText:
-                'Your account has been reported by multiple users for violating community guidelines. Please ensure you respect other users and follow our safety guidelines. Continued reports will result in a temporary ban.',
+            middleText: 'Your account has been reported by multiple users for violating community guidelines. Please ensure you respect other users and follow our safety guidelines. Continued reports will result in a temporary ban.',
             textConfirm: 'I Understand',
             onConfirm: () => Get.back(),
             barrierDismissible: false,

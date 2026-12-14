@@ -1,13 +1,18 @@
 import 'dart:ui';
+
 import '../../../../widgets/adaptive_content_frame.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:intl/intl.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geocoding/geocoding.dart';
+
 import '../../../../components/custom_textfield.dart';
 import '../../../../components/primary_button.dart';
 import '../../../../services/toast_service.dart';
@@ -70,7 +75,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       });
 
       try {
-        List<Placemark> placemarks = await placemarkFromCoordinates(
+        List<Placemark> placemarks = await Geocoding().placemarkFromCoordinates(
           result.latitude,
           result.longitude,
         );
@@ -158,9 +163,8 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
             child: AppBar(
-              backgroundColor: Theme.of(
-                context,
-              ).scaffoldBackgroundColor.withValues(alpha: 0.7),
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor
+                  .withValues(alpha: 0.7),
               elevation: 0,
               centerTitle: true,
               systemOverlayStyle: isDark
@@ -226,9 +230,8 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                 const SizedBox(height: 12),
                 Container(
                   decoration: BoxDecoration(
-                    color: Theme.of(
-                      context,
-                    ).cardColor.withValues(alpha: isDark ? 0.5 : 0.8),
+                    color: Theme.of(context).cardColor
+                        .withValues(alpha: isDark ? 0.5 : 0.8),
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(
                       color: Colors.grey.withValues(alpha: isDark ? 0.1 : 0.2),
@@ -302,9 +305,8 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                 const SizedBox(height: 16),
                 Container(
                   decoration: BoxDecoration(
-                    color: Theme.of(
-                      context,
-                    ).cardColor.withValues(alpha: isDark ? 0.5 : 0.8),
+                    color: Theme.of(context).cardColor
+                        .withValues(alpha: isDark ? 0.5 : 0.8),
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(
                       color: Colors.grey.withValues(alpha: isDark ? 0.1 : 0.2),
@@ -406,9 +408,8 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
-          color: Theme.of(
-            context,
-          ).cardColor.withValues(alpha: isDark ? 0.4 : 0.6),
+          color: Theme.of(context).cardColor
+              .withValues(alpha: isDark ? 0.4 : 0.6),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: Colors.grey.withValues(alpha: isDark ? 0.05 : 0.1),

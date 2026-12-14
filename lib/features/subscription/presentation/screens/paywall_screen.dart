@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -468,9 +468,8 @@ class _ProStatus extends StatelessWidget {
     final expires = state.expiresAt;
     final date = expires == null
         ? null
-        : DateFormat.yMMMd(
-            Localizations.localeOf(context).toString(),
-          ).format(expires.toLocal());
+        : DateFormat.yMMMd(Localizations.localeOf(context).toString())
+              .format(expires.toLocal());
 
     return Column(
       children: [

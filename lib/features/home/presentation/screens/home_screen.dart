@@ -1,9 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
+
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../widgets/haptic_buttons.dart';
 import '../../../../services/logger_service.dart';
@@ -32,6 +35,7 @@ import '../widgets/update_popup.dart';
 import '../../../../core/services/vpn_service.dart';
 import '../widgets/vpn_warning_banner.dart';
 import '../../../ai_assistant/presentation/widgets/aura_floating_orb.dart';
+
 import 'dart:async';
 
 class HomeScreen extends StatefulWidget {

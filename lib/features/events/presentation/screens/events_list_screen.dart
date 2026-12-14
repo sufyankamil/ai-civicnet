@@ -1,9 +1,12 @@
 import 'dart:ui';
+
 import '../../../../widgets/adaptive_content_frame.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../models/models.dart';
 import '../../../../components/event_card.dart';
@@ -49,9 +52,8 @@ class _EventsListScreenState extends State<EventsListScreen>
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
             child: AppBar(
-              backgroundColor: Theme.of(
-                context,
-              ).scaffoldBackgroundColor.withValues(alpha: 0.7),
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor
+                  .withValues(alpha: 0.7),
               elevation: 0,
               centerTitle: false,
               systemOverlayStyle: isDark

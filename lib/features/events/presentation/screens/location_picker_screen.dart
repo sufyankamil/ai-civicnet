@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
+
 import '../../../../services/logger_service.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -256,9 +257,8 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          AppLocalizations.of(
-                            context,
-                          )!.tapOnMapToSelectLocation,
+                          AppLocalizations.of(context)!
+                              .tapOnMapToSelectLocation,
                           style: TextStyle(fontSize: 14),
                           textAlign: TextAlign.center,
                         ),

@@ -1,14 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+
 import 'dart:io';
+
 import 'package:image_picker/image_picker.dart';
+
 import '../../../../services/storage_service.dart';
 import '../../../../services/toast_service.dart';
 import '../../../../services/supabase_service.dart';
 import '../../../../services/logger_service.dart';
 import '../../../../services/firebase_service.dart';
 import '../../../../theme/app_theme.dart';
+
 import 'package:cached_network_image/cached_network_image.dart';
+
 import '../../models/supported_countries.dart';
 
 class EditProfileScreen extends StatefulWidget {
@@ -223,9 +228,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 shape: BoxShape.circle,
                                 color: Colors.grey.shade200,
                                 border: Border.all(
-                                  color: Theme.of(
-                                    context,
-                                  ).primaryColor.withValues(alpha: 0.3),
+                                  color: Theme.of(context).primaryColor
+                                      .withValues(alpha: 0.3),
                                   width: 3,
                                 ),
                               ),

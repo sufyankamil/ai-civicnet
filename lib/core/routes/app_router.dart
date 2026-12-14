@@ -1,7 +1,10 @@
 import '../../features/sos/presentation/screens/sos_screen.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+
 import 'dart:async';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../main.dart'; // for prefsGlobal
@@ -55,6 +58,7 @@ import '../../features/profile/presentation/screens/legal_screen.dart';
 import '../../features/profile/presentation/screens/active_sessions_screen.dart';
 import '../../features/subscription/presentation/screens/paywall_screen.dart';
 import '../presentation/screens/not_found_screen.dart';
+
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 String lastAppLocation = '/';

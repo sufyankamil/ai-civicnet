@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 import '../../l10n/app_localizations.dart';
 
 import 'package:timeago/timeago.dart' as timeago;
+
 import '../models/models.dart';
 import '../features/request/domain/entities/request_enums.dart';
 import '../theme/app_theme.dart';
@@ -82,9 +84,9 @@ class HelpRequestCard extends StatelessWidget {
                           ),
                           style: TextStyle(
                             fontSize: 12,
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -107,18 +109,16 @@ class HelpRequestCard extends StatelessWidget {
                     Icon(
                       Icons.near_me_rounded,
                       size: 14,
-                      color: Theme.of(
-                        context,
-                      ).primaryColor.withValues(alpha: 0.6),
+                      color: Theme.of(context).primaryColor
+                          .withValues(alpha: 0.6),
                     ),
                     const SizedBox(width: 4),
                     Text(
                       'Nearby',
                       style: TextStyle(
                         fontSize: 12,
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
+                        color: Theme.of(context).colorScheme.onSurfaceVariant
+                            .withValues(alpha: 0.7),
                       ),
                     ),
                   ],
@@ -163,18 +163,18 @@ class HelpRequestCard extends StatelessWidget {
                               Icon(
                                 Icons.map_outlined,
                                 size: 14,
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurfaceVariant,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
                               ),
                               const SizedBox(width: 4),
                               Text(
                                 request.locationName,
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurfaceVariant,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
                                 ),
                               ),
                             ],
@@ -185,9 +185,8 @@ class HelpRequestCard extends StatelessWidget {
                               Icon(
                                 Icons.near_me_rounded,
                                 size: 14,
-                                color: Theme.of(
-                                  context,
-                                ).primaryColor.withValues(alpha: 0.6),
+                                color: Theme.of(context).primaryColor
+                                    .withValues(alpha: 0.6),
                               ),
                               const SizedBox(width: 4),
                               Text(

@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+
 import '../../domain/repositories/chat_repository.dart';
 import '../../domain/entities/chat_conversation_entity.dart';
 import '../../domain/entities/message_entity.dart';

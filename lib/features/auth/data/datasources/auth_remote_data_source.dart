@@ -1,11 +1,14 @@
 import '../../../../services/device_token_service.dart';
+
 import 'dart:convert';
 import 'dart:math';
 import 'dart:io';
+
 import 'package:crypto/crypto.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
+
 import '../../../../core/errors/exceptions.dart';
 import '../models/user_model.dart';
 import '../../../../services/logger_service.dart';

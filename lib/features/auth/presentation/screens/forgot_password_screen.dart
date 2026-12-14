@@ -1,16 +1,22 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
+
 import 'package:go_router/go_router.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../components/custom_textfield.dart';
 import '../../../../components/primary_button.dart';
+
 import 'package:get/get.dart';
+
 import '../viewmodels/auth_viewmodel.dart';
 
 import '../../../../theme/app_theme.dart';
 import '../../../../services/toast_service.dart';
 import '../components/auth_background.dart';
 import '../../../profile/presentation/components/slide_fade_transition.dart';
+
 import 'dart:ui';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -259,9 +265,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
-            AppLocalizations.of(
-              context,
-            )!.resetSentTo(_emailController.text.trim()),
+            AppLocalizations.of(context)!
+                .resetSentTo(_emailController.text.trim()),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 15, color: Colors.grey, height: 1.6),
           ),

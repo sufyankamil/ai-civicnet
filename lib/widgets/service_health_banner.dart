@@ -1,5 +1,7 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../services/service_health_service.dart';
 import '../components/service_status_sheet.dart';
 import '../core/routes/app_router.dart';
@@ -91,9 +93,8 @@ class _ServiceHealthBannerState extends State<ServiceHealthBanner>
         border: Border(bottom: BorderSide(color: borderColor, width: 1.2)),
         boxShadow: [
           BoxShadow(
-            color: const Color(
-              0xFFFF9F43,
-            ).withValues(alpha: isDark ? 0.12 : 0.08),
+            color: const Color(0xFFFF9F43)
+                .withValues(alpha: isDark ? 0.12 : 0.08),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -113,15 +114,13 @@ class _ServiceHealthBannerState extends State<ServiceHealthBanner>
                     return Container(
                       padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        color: const Color(
-                          0xFFFF9F43,
-                        ).withValues(alpha: 0.18 * _pulseAnimation.value),
+                        color: const Color(0xFFFF9F43)
+                            .withValues(alpha: 0.18 * _pulseAnimation.value),
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(
-                              0xFFFF9F43,
-                            ).withValues(alpha: 0.4 * _pulseAnimation.value),
+                            color: const Color(0xFFFF9F43)
+                                .withValues(alpha: 0.4 * _pulseAnimation.value),
                             blurRadius: 8 * _pulseAnimation.value,
                             spreadRadius: 1 * _pulseAnimation.value,
                           ),

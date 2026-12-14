@@ -1,10 +1,14 @@
 import '../../../../components/app_confirm_dialog.dart';
 import '../../../../components/pro_badge.dart';
-import 'package:flutter/material.dart' hide Badge;
+
+import 'package:material_ui/material_ui.dart' hide Badge;
+
 import '../../../../widgets/adaptive_content_frame.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 import '../../../../models/models.dart';
 import '../../../../services/supabase_service.dart';
 import '../../../../theme/app_theme.dart';
@@ -15,6 +19,7 @@ import '../components/milestone_gallery.dart';
 import '../components/impact_heatmap.dart';
 import '../../../../widgets/haptic_buttons.dart';
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:civic_net/features/profile/presentation/components/slide_fade_transition.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -509,9 +514,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(
-                                    0xFF7B61FF,
-                                  ).withValues(alpha: 0.5),
+                                  color: const Color(0xFF7B61FF)
+                                      .withValues(alpha: 0.5),
                                   blurRadius: 18,
                                   spreadRadius: 2,
                                   offset: const Offset(0, 4),
@@ -825,9 +829,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                           _buildActionTile(
                             icon: Icons.admin_panel_settings_rounded,
                             iconColor: Colors.amber,
-                            label: AppLocalizations.of(
-                              context,
-                            )!.adminControlPanel,
+                            label: AppLocalizations.of(context)!
+                                .adminControlPanel,
                             onTap: () async {
                               await context.push('/admin-panel');
                               _refreshProfile();
@@ -847,15 +850,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                       _buildActionTile(
                         icon: Icons.verified_rounded,
                         iconColor: Colors.green,
-                        label: AppLocalizations.of(
-                          context,
-                        )!.verifiedLeaderStatus,
+                        label: AppLocalizations.of(context)!
+                            .verifiedLeaderStatus,
                         onTap: () {
                           showAppInfoDialog(
                             context,
                             title: 'Verified Leader',
-                            message:
-                                'Congratulations! You are a verified community leader. You can now post official news announcements to the community feed.',
+                            message: 'Congratulations! You are a verified community leader. You can now post official news announcements to the community feed.',
                             buttonLabel: 'Awesome',
                             icon: Icons.verified_rounded,
                           );

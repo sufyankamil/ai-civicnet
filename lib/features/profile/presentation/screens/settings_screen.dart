@@ -1,12 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../services/theme_service.dart';
 import '../../../../theme/app_theme.dart';
 
 import 'package:get/get.dart';
+
 import '../../../../services/rating_service.dart';
 import '../viewmodels/settings_controller.dart';
 import '../../../../core/services/version_service.dart';

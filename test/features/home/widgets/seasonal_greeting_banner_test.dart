@@ -1,6 +1,6 @@
 import 'package:civic_net/features/home/models/seasonal_greeting.dart';
 import 'package:civic_net/features/home/presentation/widgets/seasonal_greeting_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

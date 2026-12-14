@@ -1,7 +1,7 @@
 import 'package:civic_net/features/subscription/presentation/screens/paywall_screen.dart';
 import 'package:civic_net/l10n/app_localizations.dart';
 import 'package:civic_net/services/subscription_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/fake_billing_client.dart';

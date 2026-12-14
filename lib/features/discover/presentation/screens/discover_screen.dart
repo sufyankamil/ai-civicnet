@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../features/request/domain/entities/help_request_entity.dart';
 import '../../../../features/request/domain/entities/request_enums.dart';
@@ -7,6 +8,7 @@ import '../../../../features/request/models/help_request.dart' as model;
 import '../../../../services/supabase_service.dart';
 import '../../../../components/request_card_skeleton.dart';
 import '../../../../features/home/presentation/widgets/opportunity_card.dart';
+
 import 'package:go_router/go_router.dart';
 
 class DiscoverScreen extends StatefulWidget {

@@ -12,14 +12,12 @@ import '../../domain/sos_models.dart';
 
 class SosViewModel extends GetxController {
   SosViewModel({
-    required SosRemoteDataSource dataSource,
-    required Future<SosPosition?> Function() position,
+    required this._dataSource,
+    required this._position,
     DateTime Function()? now,
     String? Function()? deviceRegion,
     Future<String?> Function()? countryLookup,
-  }) : _dataSource = dataSource,
-       _position = position,
-       _now = now ?? DateTime.now,
+  }) : _now = now ?? DateTime.now,
        _deviceRegion =
            deviceRegion ??
            (() => PlatformDispatcher.instance.locale.countryCode),

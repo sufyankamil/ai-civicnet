@@ -1,17 +1,23 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:go_router/go_router.dart';
+
 import '../../../../components/custom_textfield.dart';
 import '../../../../components/primary_button.dart';
 import '../../../../components/social_login_button.dart';
 import '../../../../components/social_icons.dart';
+
 import 'package:get/get.dart';
+
 import '../viewmodels/auth_viewmodel.dart';
 import '../../../../services/toast_service.dart';
 import '../../../../services/biometric_service.dart';
 import '../components/auth_background.dart';
 import '../../../profile/presentation/components/slide_fade_transition.dart';
+
 import 'dart:ui';
 
 class LoginScreen extends StatefulWidget {
@@ -208,16 +214,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                   SlideFadeTransition(
                                     delay: const Duration(milliseconds: 450),
                                     child: CustomTextField(
-                                      hintText: AppLocalizations.of(
-                                        context,
-                                      )!.emailAddress,
+                                      hintText: AppLocalizations.of(context)!
+                                          .emailAddress,
                                       prefixIcon: Icons.email_outlined,
                                       controller: _emailController,
                                       validator: (value) {
                                         if (value == null || value.isEmpty) {
-                                          return AppLocalizations.of(
-                                            context,
-                                          )!.enterEmail;
+                                          return AppLocalizations.of(context)!
+                                              .enterEmail;
                                         }
                                         return null;
                                       },
@@ -227,17 +231,15 @@ class _LoginScreenState extends State<LoginScreen> {
                                   SlideFadeTransition(
                                     delay: const Duration(milliseconds: 550),
                                     child: CustomTextField(
-                                      hintText: AppLocalizations.of(
-                                        context,
-                                      )!.password,
+                                      hintText: AppLocalizations.of(context)!
+                                          .password,
                                       prefixIcon: Icons.lock_outline,
                                       obscureText: _obscurePassword,
                                       controller: _passwordController,
                                       validator: (value) {
                                         if (value == null || value.isEmpty) {
-                                          return AppLocalizations.of(
-                                            context,
-                                          )!.enterPassword;
+                                          return AppLocalizations.of(context)!
+                                              .enterPassword;
                                         }
                                         return null;
                                       },
@@ -268,13 +270,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                           ),
                                         ),
                                         child: Text(
-                                          AppLocalizations.of(
-                                            context,
-                                          )!.forgotPassword,
+                                          AppLocalizations.of(context)!
+                                              .forgotPassword,
                                           style: TextStyle(
-                                            color: Theme.of(
-                                              context,
-                                            ).primaryColor,
+                                            color: Theme.of(context)
+                                                .primaryColor,
                                             fontSize: 13,
                                             fontWeight: FontWeight.w600,
                                           ),
@@ -325,9 +325,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                                         TargetPlatform.iOS
                                                     ? Icons.face
                                                     : Icons.fingerprint,
-                                                color: Theme.of(
-                                                  context,
-                                                ).primaryColor,
+                                                color: Theme.of(context)
+                                                    .primaryColor,
                                                 size: 28,
                                               ),
                                               onPressed: _handleBiometricLogin,

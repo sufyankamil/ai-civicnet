@@ -1,5 +1,5 @@
 import 'package:civic_net/features/onboarding/presentation/screens/splash_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

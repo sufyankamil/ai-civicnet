@@ -1,7 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../../core/utils/legal_links.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
@@ -96,9 +99,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: Theme.of(
-                      context,
-                    ).primaryColor.withValues(alpha: 0.3),
+                    color: Theme.of(context).primaryColor
+                        .withValues(alpha: 0.3),
                   ),
                   borderRadius: BorderRadius.circular(12),
                   color: Theme.of(context).primaryColor.withValues(alpha: 0.05),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:civic_net/theme/app_theme.dart';
 import 'package:civic_net/services/supabase_service.dart';
 import 'package:civic_net/features/profile/models/user.dart' as model;

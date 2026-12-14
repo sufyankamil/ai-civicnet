@@ -1,6 +1,9 @@
 import '../../../../components/app_confirm_dialog.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:get/get.dart';
@@ -161,9 +164,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 onChanged: (val) =>
                     setState(() => _searchQuery = val.toLowerCase()),
                 decoration: InputDecoration(
-                  hintText: AppLocalizations.of(
-                    context,
-                  )!.searchConversationsHint,
+                  hintText: AppLocalizations.of(context)!
+                      .searchConversationsHint,
                   hintStyle: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontSize: 14,

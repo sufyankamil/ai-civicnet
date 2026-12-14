@@ -1,5 +1,6 @@
 import 'package:civic_net/services/logger_service.dart';
 import 'package:get/get.dart';
+
 import '../../domain/entities/user_entity.dart';
 import '../../domain/usecases/auth_usecases.dart';
 import '../../../../core/usecases/usecase.dart';

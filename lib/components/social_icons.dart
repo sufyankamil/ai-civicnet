@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Returns a custom-painted Google 4-colour circle logo.
 Widget googleIcon() => SizedBox(

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:civic_net/services/supabase_service.dart';
 import 'package:civic_net/models/models.dart';
+
 import 'announcement_card.dart';
 import '../screens/create_announcement_screen.dart';
 import '../../../../widgets/haptic_buttons.dart';

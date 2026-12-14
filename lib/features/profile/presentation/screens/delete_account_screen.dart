@@ -1,8 +1,12 @@
 import '../../../../components/app_confirm_dialog.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../../services/supabase_service.dart';
 import '../../../../services/logger_service.dart';
 import '../../../../services/toast_service.dart';
@@ -87,8 +91,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
     showAppInfoDialog(
       context,
       title: 'Contact Support',
-      message:
-          'civicnet.app@gmail.com\n\nTap and hold to copy this address, then send us an email.',
+      message: 'civicnet.app@gmail.com\n\nTap and hold to copy this address, then send us an email.',
       buttonLabel: 'OK',
       icon: Icons.mail_outline_rounded,
       selectable: true,
@@ -139,9 +142,8 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                   color: Theme.of(context).primaryColor.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: Theme.of(
-                      context,
-                    ).primaryColor.withValues(alpha: 0.1),
+                    color: Theme.of(context).primaryColor
+                        .withValues(alpha: 0.1),
                   ),
                 ),
                 child: Column(

@@ -1,7 +1,10 @@
 import '../../../../components/app_confirm_dialog.dart';
+
 import 'dart:ui';
+
 import '../../../../widgets/adaptive_content_frame.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
@@ -756,8 +759,7 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
     final confirm = await showAppConfirmDialog(
       context,
       title: 'Start New Chat?',
-      message:
-          'This will archive your current support session and start a fresh conversation with the AI assistant.',
+      message: 'This will archive your current support session and start a fresh conversation with the AI assistant.',
       confirmLabel: 'Start Fresh',
       cancelLabel: 'Cancel',
       icon: Icons.chat_bubble_outline_rounded,
@@ -773,8 +775,7 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
     final result = await showAppConfirmDialog(
       context,
       title: 'Exit Support?',
-      message:
-          'Do you want to close this session? Your conversation history remains securely saved in your account.',
+      message: 'Do you want to close this session? Your conversation history remains securely saved in your account.',
       confirmLabel: 'Exit',
       cancelLabel: 'Stay',
       destructive: true,

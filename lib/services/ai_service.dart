@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:civic_net/services/ai_gateway.dart';
 import 'package:civic_net/services/logger_service.dart';
 import 'package:flutter/foundation.dart';
@@ -536,8 +537,7 @@ class AiService {
     final cleanQuery = userQuery.trim();
     if (cleanQuery.isEmpty) {
       return const AiSupportResponse(
-        message:
-            'How can I assist you today? Feel free to ask about requests, matching, or community guidelines.',
+        message: 'How can I assist you today? Feel free to ask about requests, matching, or community guidelines.',
         suggestedActions: [
           'How matching works',
           'Create a Request',

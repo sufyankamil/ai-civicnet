@@ -1,8 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
+
 import 'package:go_router/go_router.dart';
+
 import 'dart:io';
+
 import 'package:image_picker/image_picker.dart';
+
 import '../../../../components/primary_button.dart';
 import '../../../../services/supabase_service.dart';
 import '../../../../services/storage_service.dart';
@@ -11,6 +16,7 @@ import '../../../../services/logger_service.dart';
 import '../../../request/domain/entities/request_enums.dart';
 import '../components/auth_background.dart';
 import '../../../profile/presentation/components/slide_fade_transition.dart';
+
 import 'dart:ui';
 
 class CompleteProfileScreen extends StatefulWidget {
@@ -296,9 +302,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                                           child: Container(
                                             padding: const EdgeInsets.all(8),
                                             decoration: BoxDecoration(
-                                              color: Theme.of(
-                                                context,
-                                              ).primaryColor,
+                                              color: Theme.of(context)
+                                                  .primaryColor,
                                               shape: BoxShape.circle,
                                               border: Border.all(
                                                 color: isDark
@@ -386,9 +391,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                                           }
                                         });
                                       },
-                                      selectedColor: Theme.of(
-                                        context,
-                                      ).primaryColor,
+                                      selectedColor: Theme.of(context)
+                                          .primaryColor,
                                       backgroundColor: isDark
                                           ? Colors.white.withValues(alpha: 0.1)
                                           : Colors.grey[200],

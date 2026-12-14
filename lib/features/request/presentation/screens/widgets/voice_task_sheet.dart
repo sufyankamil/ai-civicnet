@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:permission_handler/permission_handler.dart';
+
 import '../../../../../components/upgrade_prompt.dart';
 import '../../../../../services/ai_service.dart';
 import '../../../../../services/toast_service.dart';
@@ -157,8 +158,10 @@ class _VoiceTaskSheetState extends State<VoiceTaskSheet>
             _recognizedWords = result.recognizedWords;
           });
         },
-        listenFor: const Duration(seconds: 45),
-        pauseFor: const Duration(seconds: 4),
+        listenOptions: stt.SpeechListenOptions(
+          listenFor: const Duration(seconds: 45),
+          pauseFor: const Duration(seconds: 4),
+        ),
       );
     } catch (e) {
       if (mounted) {

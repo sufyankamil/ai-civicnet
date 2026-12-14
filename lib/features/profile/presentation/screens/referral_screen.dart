@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../widgets/adaptive_content_frame.dart';
 import '../../../../theme/app_theme.dart';
+
 import 'package:share_plus/share_plus.dart';
 
 class ReferralScreen extends StatelessWidget {

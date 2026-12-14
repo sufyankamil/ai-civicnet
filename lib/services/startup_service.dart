@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:ui';
+
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/widgets.dart'; // For WidgetsFlutterBinding
@@ -17,6 +18,7 @@ import 'package:civic_net/services/service_health_service.dart';
 import 'package:civic_net/services/subscription_service.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+
 import 'dart:io';
 
 class StartupService {
@@ -59,7 +61,7 @@ class StartupService {
     final deviceInfo = await _getDeviceInfoString();
     await Supabase.initialize(
       url: dotenv.env['SUPABASE_URL']!,
-      anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
+      publishableKey: dotenv.env['SUPABASE_ANON_KEY']!,
       headers: {'User-Agent': deviceInfo},
     );
     logger.i(

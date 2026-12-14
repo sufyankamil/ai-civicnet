@@ -1,13 +1,18 @@
 import '../../../../components/app_confirm_dialog.dart';
+
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../l10n/app_localizations.dart';
+
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:civic_net/models/models.dart';
 import 'package:civic_net/services/supabase_service.dart';
 import 'package:civic_net/services/toast_service.dart';
+
 import '../screens/announcement_detail_screen.dart';
 import '../../../../theme/app_theme.dart';
 import '../../../../components/animated_glow_border.dart';
@@ -257,9 +262,8 @@ class AnnouncementCard extends StatelessWidget {
                                     ),
                                     const SizedBox(width: 8),
                                     Text(
-                                      AppLocalizations.of(
-                                        context,
-                                      )!.sourceInformation,
+                                      AppLocalizations.of(context)!
+                                          .sourceInformation,
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.bold,

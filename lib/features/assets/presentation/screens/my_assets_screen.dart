@@ -1,6 +1,8 @@
 import '../../../../components/app_confirm_dialog.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+
 import '../viewmodels/assets_viewmodel.dart';
 import '../../widgets/asset_card.dart';
 import '../../../../components/app_loader.dart';
@@ -132,9 +134,9 @@ class MyAssetsScreen extends GetView<AssetsViewModel> {
               child: Row(
                 children: [
                   CircleAvatar(
-                    backgroundColor: Theme.of(
-                      context,
-                    ).colorScheme.primaryContainer,
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .primaryContainer,
                     child: Icon(_getCategoryIcon(asset.category)),
                   ),
                   const SizedBox(width: 16),

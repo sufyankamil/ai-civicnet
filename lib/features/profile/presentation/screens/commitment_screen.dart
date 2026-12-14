@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../theme/app_theme.dart';
 
 class CommitmentScreen extends StatelessWidget {
@@ -89,8 +90,7 @@ class CommitmentScreen extends StatelessWidget {
       title: 'Our Core Values',
       icon: Icons.verified_user_rounded,
       iconColor: Colors.blue,
-      content:
-          'At CivicNet, our mission is to empower local communities through selfless help and connection. We believe in the power of neighbors helping neighbors without barriers.',
+      content: 'At CivicNet, our mission is to empower local communities through selfless help and connection. We believe in the power of neighbors helping neighbors without barriers.',
       isDark: isDark,
     );
   }
@@ -162,8 +162,7 @@ class CommitmentScreen extends StatelessWidget {
       title: 'Personal Gestures',
       icon: Icons.volunteer_activism_rounded,
       iconColor: Colors.orange,
-      content:
-          'If users choose to exchange money or gifts as a personal gesture of thanks, it is strictly between those individuals. CivicNet is not responsible for any transactions or issues arising after such gestures.',
+      content: 'If users choose to exchange money or gifts as a personal gesture of thanks, it is strictly between those individuals. CivicNet is not responsible for any transactions or issues arising after such gestures.',
       isDark: isDark,
     );
   }

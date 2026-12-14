@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import 'request_enums.dart';
 
 class HelpRequestEntity extends Equatable {

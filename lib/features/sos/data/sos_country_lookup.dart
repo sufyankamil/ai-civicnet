@@ -1,4 +1,5 @@
 import 'package:geocoding/geocoding.dart';
+
 import '../../../services/approximate_location.dart';
 
 /// The country (ISO code, for example "AE") of the device's approximate
@@ -12,7 +13,10 @@ Future<String?> countryFromApproximateLocation() async {
   try {
     final here = await approximateDeviceLocation();
     if (here == null) return null;
-    final places = await placemarkFromCoordinates(here.lat, here.lng);
+    final places = await Geocoding().placemarkFromCoordinates(
+      here.lat,
+      here.lng,
+    );
     for (final place in places) {
       final code = place.isoCountryCode;
       if (code != null && code.isNotEmpty) return code;

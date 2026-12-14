@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../presentation/viewmodels/assets_viewmodel.dart';
 
 class AssetsBinding extends Bindings {

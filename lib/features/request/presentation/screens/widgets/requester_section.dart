@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 import '../../../../../widgets/haptic_buttons.dart';
 import '../../../../../services/supabase_service.dart';
 import '../../../domain/entities/help_request_entity.dart';

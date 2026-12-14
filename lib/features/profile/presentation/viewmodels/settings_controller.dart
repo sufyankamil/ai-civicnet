@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../../../../services/biometric_service.dart';
 
 class SettingsController extends GetxController {

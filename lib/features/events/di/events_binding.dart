@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../presentation/viewmodels/events_viewmodel.dart';
 
 class EventsBinding extends Bindings {

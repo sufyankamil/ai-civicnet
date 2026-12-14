@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:get/get.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
+
 import '../../../../services/ai_quota_service.dart';
 import '../../../../services/ai_service.dart';
 import '../../../../services/supabase_service.dart';
@@ -113,8 +114,7 @@ class AiAssistantViewModel extends GetxController {
     } on AiQuotaExceededException {
       messages.add(
         AiMessage(
-          text:
-              "You've used your free AI actions for this month. Upgrade to CivicNet Pro for unlimited AI.",
+          text: "You've used your free AI actions for this month. Upgrade to CivicNet Pro for unlimited AI.",
           isUser: false,
           timestamp: DateTime.now(),
           showUpgrade: true,
@@ -124,8 +124,7 @@ class AiAssistantViewModel extends GetxController {
       logger.e('AI Assistant Error: $e');
       messages.add(
         AiMessage(
-          text:
-              "I'm sorry, I'm having trouble connecting to the community brain right now. Please try again in a moment.",
+          text: "I'm sorry, I'm having trouble connecting to the community brain right now. Please try again in a moment.",
           isUser: false,
           timestamp: DateTime.now(),
         ),

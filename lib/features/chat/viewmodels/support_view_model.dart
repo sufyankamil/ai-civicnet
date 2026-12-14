@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
+
 import '../../../models/models.dart';
 import '../../../core/utils/paywall_launcher.dart';
 import '../../../services/ai_service.dart';
@@ -96,8 +97,7 @@ class SupportViewModel extends GetxController {
       }
     } catch (e) {
       logger.e('SupportViewModel: Error starting support session: $e');
-      errorMessage.value =
-          'Could not start chat session. Please check your internet connection.';
+      errorMessage.value = 'Could not start chat session. Please check your internet connection.';
     } finally {
       isLoading.value = false;
     }

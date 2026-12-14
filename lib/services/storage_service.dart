@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:civic_net/services/logger_service.dart';
 

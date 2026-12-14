@@ -12,7 +12,7 @@ plugins {
 
 android {
     namespace = "com.sufyankamil.community_net"
-    compileSdk = 36
+    compileSdk = 37
     // Pin NDK to r29 (already installed) to ensure 16KB page-aligned .so files (required by Google Play for Android 15+)
     ndkVersion = "29.0.14033849"
 
