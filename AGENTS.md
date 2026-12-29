@@ -159,6 +159,11 @@ Newest first. Format:
 - Notes / gotchas:
 ```
 
+### 2026-12-29 — App Store header, search results image and promotional text (#150)
+- What changed: header (3840x1646) and search results (3840x2560) creative assets, and a 156-character promotional text (limit 170). No app code changed.
+- Key files: `docs/app-store/screenshots/creative/`, `docs/app-store/promotional-text.txt`, `source/creative.html` (add `&guide` to the URL to see Apple's safe area), `source/avatars/`, `source/render.sh creative`.
+- Notes / gotchas: both images are optional and show on iOS/iPadOS 27 or later. A search results image replaces the screenshots in search, so upload it only if that is wanted. Apple does not allow prices, web addresses or unearned awards in these images.
+
 ### 2026-12-29 — App Store screenshots for iPhone Duo (#149)
 - What changed: the same six screens for the iPhone Duo slot, captured on the inner display held upright (2007x2853). No app code changed.
 - Key files: `docs/app-store/screenshots/iphone-duo/*.png`, `source/frames-duo.html`, `source/raw-duo/`, `source/render.sh` (now `[iphone|ipad|duo]`).
