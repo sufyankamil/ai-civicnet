@@ -159,6 +159,11 @@ Newest first. Format:
 - Notes / gotchas:
 ```
 
+### 2026-12-29 — Header no longer covers Events and New Request on iPhone Duo (#152)
+- What changed: both screens run their body behind the header and used a fixed top offset (136 + 16 and 140). On the opened Duo held upright the top inset is 82 pt, so the header (inset + 80 or 70) covered the first 10-12 pt of the Upcoming/Past switch and the AI Voice card. The offset is now `AdaptiveLayout.contentTop`: the old value, or inset + header height + 8 when that is larger. iPhone (inset up to 62) and iPad spacing is the same as before.
+- Key files: `lib/core/utils/adaptive_layout.dart`, `events_list_screen.dart`, `create_request_screen.dart`, tests in `test/features/{events,request}/presentation/screens/`.
+- Notes / gotchas: read the inset from the screen's own context, above its `Scaffold`; inside the body `MediaQuery` padding already includes the header. Not fixed: `create_event_screen.dart` has the same pattern (80 pt header, fixed 120), which overlaps for any inset above 40 pt, so also on Dynamic Island iPhones. The App Store captures from #149 still show the old layout. Checked with widget tests, not re-run on a Duo.
+
 ### 2026-12-29 — App Store header, search results image and promotional text (#150)
 - What changed: header (3840x1646) and search results (3840x2560) creative assets, and a 156-character promotional text (limit 170). No app code changed.
 - Key files: `docs/app-store/screenshots/creative/`, `docs/app-store/promotional-text.txt`, `source/creative.html` (add `&guide` to the URL to see Apple's safe area), `source/avatars/`, `source/render.sh creative`.
