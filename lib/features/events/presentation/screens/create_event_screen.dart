@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/utils/adaptive_layout.dart';
 import '../../../../l10n/app_localizations.dart';
 
 import 'package:intl/intl.dart';
@@ -30,6 +31,8 @@ class CreateEventScreen extends StatefulWidget {
 }
 
 class _CreateEventScreenState extends State<CreateEventScreen> {
+  static const double _headerHeight = 80;
+
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _descController = TextEditingController();
@@ -158,7 +161,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(80),
+        preferredSize: const Size.fromHeight(_headerHeight),
         child: ClipRRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
@@ -217,7 +220,11 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
         child: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(
             16,
-            120,
+            AdaptiveLayout.contentTop(
+              topInset: MediaQuery.paddingOf(context).top,
+              headerHeight: _headerHeight,
+              usual: 120,
+            ),
             16 + MediaQuery.paddingOf(context).right,
             32,
           ),
