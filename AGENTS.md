@@ -160,8 +160,8 @@ Newest first. Format:
 ```
 
 ### 2026-12-29 — App Store screenshots for iPhone and iPad (#147)
-- What changed: six designed images each for iPhone 6.9" (1320x2868) and iPad 13" (2064x2752): Home, AI matching, Chat, New Request, Community Assets, Events. No app code changed.
-- Key files: `docs/app-store/screenshots/*.png` (iPhone), `docs/app-store/screenshots/ipad/*.png`, `docs/app-store/screenshots/source/` (`frames.html`, `frames-ipad.html`, `raw/`, `raw-ipad/`, `render.sh`).
+- What changed: six designed images each for iPhone 6.9" (1320x2868), iPhone 6.1"/6.3" (1206x2622, scaled from the 6.9" set) and iPad 13" (2064x2752): Home, AI matching, Chat, New Request, Community Assets, Events. No app code changed.
+- Key files: `docs/app-store/screenshots/*.png` (iPhone 6.9"), `docs/app-store/screenshots/iphone-6.3/*.png`, `docs/app-store/screenshots/ipad/*.png`, `docs/app-store/screenshots/source/` (`frames.html`, `frames-ipad.html`, `raw/`, `raw-ipad/`, `render.sh`).
 - Notes / gotchas: edit headlines or colours in the HTML templates, then run `source/render.sh [iphone|ipad]` (needs Google Chrome on macOS). The captures use made-up people and posts served by a temporary local mock that is not in the repo, so new captures need sample data again. No Map image, because nothing in the app links to `/map`. Upload to App Store Connect is manual.
 
 ### 2026-12-14 — iOS: CocoaPods removed, Swift Package Manager only (#140)
