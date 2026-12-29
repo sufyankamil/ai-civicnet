@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8">
+<!-- CivicNet App Store frames. Open with ?n=1..6 at 1320x2868. render.sh exports them. -->
+<style>
+@font-face{font-family:P;font-weight:700;src:url(../../../../assets/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:500;src:url(../../../../assets/fonts/Poppins-Medium.ttf)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1320px;height:2868px;overflow:hidden}
+body{font-family:P;position:relative;color:var(--fg);background:var(--bg)}
+.violet{--bg:linear-gradient(165deg,#7B61FF,#6248FF);--fg:#fff;--hi:#E0D4FF;--ring:rgba(255,255,255,.16);--sub:#fff}
+.night{--bg:linear-gradient(170deg,#1A1928,#312F48);--fg:#F9F9FB;--hi:#B388FF;--ring:rgba(179,136,255,.18);--sub:#E0D4FF}
+.pale{--bg:linear-gradient(170deg,#F7F7F9,#E0D4FF);--fg:#2D2436;--hi:#6248FF;--ring:rgba(98,72,255,.13);--sub:#2D2436}
+.ring{position:absolute;left:50%;top:1500px;border:3px solid var(--ring);border-radius:50%;transform:translate(-50%,-50%)}
+header{position:absolute;top:130px;left:40px;right:40px;text-align:center;z-index:2}
+h1{font-weight:700;font-size:132px;line-height:1.12;letter-spacing:-.03em;white-space:nowrap}
+h1 b{color:var(--hi);display:block}
+header p{font-weight:500;font-size:54px;line-height:1.35;margin-top:28px;color:var(--sub)}
+.phone{position:absolute;left:50%;top:var(--top,640px);width:1080px;height:2310px;margin-left:-540px;border-radius:158px;background:#0B0A12;padding:26px;transform:rotate(var(--tilt,0deg)) scale(var(--zoom,1));transform-origin:50% var(--oy,50%);box-shadow:0 0 0 5px #5b5870,0 70px 130px rgba(20,12,60,.45)}
+.screen{width:1028px;height:2232px;border-radius:134px;overflow:hidden;position:relative;background:#F7F7F9}
+.screen img{width:1028px;display:block}
+.isl{position:absolute;left:50%;top:49px;width:306px;height:89px;margin-left:-153px;border-radius:50px;background:#000}
+/* enlarged piece of the same capture: x,y,w,h are in capture pixels */
+.pop{position:absolute;left:50%;width:var(--W);height:calc(var(--W)*var(--h)/var(--w));margin-left:calc(var(--W)/-2);border-radius:var(--r);overflow:hidden;transform:rotate(var(--pt,0deg));box-shadow:0 50px 100px rgba(20,12,60,.5);z-index:3}
+.pop img{position:absolute;width:calc(var(--W)*1260/var(--w));left:calc(var(--W)*-1*var(--x)/var(--w));top:calc(var(--W)*-1*var(--y)/var(--w))}
+</style><body><script>
+const S=[
+ {c:'violet',s:'home',h:['Need a hand?','Ask a neighbor.'],p:'See who needs help close to home.',tilt:-5,top:700,pop:{x:49,y:1056,w:1162,h:536,W:1190,r:80,top:1560,pt:3}},
+ {c:'night',s:'discover',h:['Matched to','your skills by AI.'],p:'Find the requests you can really help with.',top:680,pop:{x:49,y:1091,w:959,h:642,W:1130,r:88,top:1480,pt:-3}},
+ {c:'pale',s:'chat',h:['Say hello,','sort it out.'],p:'Chat one to one with your neighbor.',tilt:5,top:700},
+ {c:'violet',s:'post',h:['Ask in seconds.','Or just say it.'],p:'Voice AI fills in the title and category.',top:680,zoom:1.12,pop:{x:49,y:420,w:1162,h:279,W:1250,r:80,top:1055,pt:-2}},
+ {c:'night',s:'library',h:['Borrow it.','Don’t buy it.'],p:'Tools, transport and more from nearby.',tilt:-5,top:700},
+ {c:'pale',s:'events',h:['Get together','with your street.'],p:'Find local events and RSVP in a tap.',top:680,pop:{x:49,y:656,w:1162,h:756,W:1190,r:78,top:1240,pt:3}}];
+const q=S[(+new URLSearchParams(location.search).get('n')||1)-1];document.body.className=q.c;
+let o='';for(const d of [900,1400,1900,2400,2900])o+=`<i class=ring style="width:${d}px;height:${d}px"></i>`;
+o+=`<header><h1>${q.h[0]}<b>${q.h[1]}</b></h1><p>${q.p}</p></header><div class=phone style="--tilt:${q.tilt||0}deg;--top:${q.top}px;${q.zoom?`--zoom:${q.zoom};--oy:0`:''}"><div class=screen><img src="raw/${q.s}.png"><i class=isl></i></div></div>`;
+if(q.pop){const p=q.pop;o+=`<div class=pop style="--x:${p.x};--y:${p.y};--w:${p.w};--h:${p.h};--W:${p.W}px;--r:${p.r}px;--pt:${p.pt}deg;top:${p.top}px"><img src="raw/${q.s}.png"></div>`}
+document.body.insertAdjacentHTML('beforeend',o);
+</script></body>
