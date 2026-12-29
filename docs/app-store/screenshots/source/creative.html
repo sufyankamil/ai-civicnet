@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8">
+<!-- CivicNet App Store creative assets. ?a=header at 3840x1646, ?a=search at 3840x2560. Add &guide to see Apple's safe area. -->
+<style>
+@font-face{font-family:P;font-weight:700;src:url(../../../../assets/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:500;src:url(../../../../assets/fonts/Poppins-Medium.ttf)}
+*{box-sizing:border-box;margin:0}
+body{width:3840px;overflow:hidden;font-family:P;position:relative;background:radial-gradient(circle at 50% 50%,#8A72FF 0,#7B61FF 32%,#6248FF 78%);color:#fff}
+.header{height:1646px}.search{height:2560px}
+.ring{position:absolute;left:50%;top:50%;border:4px solid rgba(255,255,255,.17);border-radius:50%;transform:translate(-50%,-50%)}
+h1{position:absolute;left:0;right:0;text-align:center;font-weight:700;line-height:1.12;letter-spacing:-.03em;white-space:nowrap;z-index:3}
+h1 b{display:block;color:#E0D4FF}
+.av{position:absolute;border-radius:50%;border:14px solid #fff;transform:translate(-50%,-50%);box-shadow:0 30px 70px rgba(26,25,40,.35);z-index:2}
+.say{position:absolute;background:#fff;color:#2D2436;font-weight:500;font-size:58px;line-height:1.25;padding:34px 52px;border-radius:64px;white-space:nowrap;box-shadow:0 30px 70px rgba(26,25,40,.28);z-index:2}
+.say.l{border-bottom-left-radius:10px}.say.r{border-bottom-right-radius:10px;background:#1A1928;color:#fff}
+.phone{position:absolute;width:900px;height:1925px;border-radius:132px;background:#0B0A12;padding:22px;box-shadow:0 0 0 5px #5b5870,0 70px 150px rgba(20,12,60,.5)}
+.phone div{width:856px;height:1881px;border-radius:112px;overflow:hidden;position:relative}
+.phone img{width:856px;display:block}
+.phone i{position:absolute;left:50%;top:41px;width:255px;height:74px;margin-left:-127px;border-radius:40px;background:#000}
+.card{position:absolute;overflow:hidden;box-shadow:0 60px 130px rgba(20,12,60,.5);z-index:4}
+.card img{position:absolute}
+.safe{position:absolute;border:8px dashed #ff3;z-index:9}
+</style><body><script>
+const q=new URLSearchParams(location.search),a=q.get('a')||'header',B=document.body;B.className=a;
+const add=h=>B.insertAdjacentHTML('beforeend',h);
+const av=(n,x,y,s)=>add(`<img class=av src=avatars/a${n}.svg style="left:${x}px;top:${y}px;width:${s}px">`);
+const say=(c,x,y,t)=>add(`<div class="say ${c}" style="${c=='l'?'left':'right'}:${x}px;top:${y}px">${t}</div>`);
+if(a=='header'){
+ for(const d of [1900,2700,3500,4300])add(`<i class=ring style="width:${d}px;height:${d}px"></i>`);
+ add('<h1 style="top:598px;font-size:200px">Need a hand?<b>Ask a neighbor.</b></h1>');
+ av(1,620,560,330);say('l',800,330,'Can I borrow a ladder?');
+ av(3,3220,1090,330);say('r',780,1250,'Yes, come and get it!');
+ av(2,560,1240,260);av(4,3280,430,270);av(5,1330,1390,220);av(7,2520,250,220);av(6,150,850,240);av(8,3700,800,230);
+}else{
+ for(const d of [2100,3000,3900,4800])add(`<i class=ring style="width:${d}px;height:${d}px"></i>`);
+ const ph=(s,x,y,t)=>add(`<div class=phone style="left:${x}px;top:${y}px;transform:rotate(${t}deg)"><div><img src=raw/${s}.png><i></i></div></div>`);
+ ph('discover',-60,430,-9);ph('chat',3000,430,9);
+ add('<h1 style="top:758px;font-size:214px">Need a hand?<b>Ask a neighbor.</b></h1>');
+ const W=960,k=W/1162; // the first request card of raw/home.png
+ add(`<div class=card style="left:${(3840-W)/2}px;top:1322px;width:${W}px;height:${536*k}px;border-radius:72px;transform:rotate(-2deg)"><img src=raw/home.png style="width:${1260*k}px;left:${-49*k}px;top:${-1056*k}px"></div>`);
+}
+if(q.has('guide'))add(a=='header'?'<i class=safe style="left:1097px;top:493px;width:1646px;height:661px"></i>':'<i class=safe style="left:836px;top:765px;width:2168px;height:1030px"></i>');
+</script>
