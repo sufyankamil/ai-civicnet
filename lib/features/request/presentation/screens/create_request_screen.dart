@@ -4,6 +4,7 @@ import '../../../../widgets/adaptive_content_frame.dart';
 
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/utils/adaptive_layout.dart';
 import '../../../../l10n/app_localizations.dart';
 
 import 'package:geolocator/geolocator.dart';
@@ -39,6 +40,8 @@ class CreateRequestScreen extends StatefulWidget {
 }
 
 class _CreateRequestScreenState extends State<CreateRequestScreen> {
+  static const double _headerHeight = 70;
+
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _descController = TextEditingController();
@@ -298,7 +301,7 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(70),
+        preferredSize: const Size.fromHeight(_headerHeight),
         child: ClipRRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
@@ -402,7 +405,11 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
         child: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(
             16,
-            140,
+            AdaptiveLayout.contentTop(
+              topInset: MediaQuery.paddingOf(context).top,
+              headerHeight: _headerHeight,
+              usual: 140,
+            ),
             16 + MediaQuery.paddingOf(context).right,
             32,
           ),

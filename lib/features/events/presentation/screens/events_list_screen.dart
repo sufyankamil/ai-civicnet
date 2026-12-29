@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/utils/adaptive_layout.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../models/models.dart';
 import '../../../../components/event_card.dart';
@@ -24,6 +25,8 @@ class EventsListScreen extends StatefulWidget {
 
 class _EventsListScreenState extends State<EventsListScreen>
     with SingleTickerProviderStateMixin {
+  static const double _headerHeight = 80;
+
   late TabController _tabController;
 
   @override
@@ -43,11 +46,16 @@ class _EventsListScreenState extends State<EventsListScreen>
     final l10n = AppLocalizations.of(context)!;
     final EventsViewModel viewModel = Get.find<EventsViewModel>();
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final contentTop = AdaptiveLayout.contentTop(
+      topInset: MediaQuery.paddingOf(context).top,
+      headerHeight: _headerHeight,
+      usual: 152,
+    );
 
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(80),
+        preferredSize: const Size.fromHeight(_headerHeight),
         child: ClipRRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
@@ -129,14 +137,9 @@ class _EventsListScreenState extends State<EventsListScreen>
           // running under it.
           child: Column(
             children: [
-              const SizedBox(height: 136),
-
               // Custom Segmented Control
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 16,
-                ),
+                padding: EdgeInsets.fromLTRB(16, contentTop, 16, 16),
                 child: Container(
                   height: 50,
                   padding: const EdgeInsets.all(4),

@@ -41,6 +41,19 @@ class AdaptiveLayout {
     );
   }
 
+  /// Space kept between a header and the content below it when the top inset is
+  /// too tall for the screen's usual offset.
+  static const double headerContentGap = 8;
+
+  /// Where content starts on a screen whose body runs behind its header
+  /// (`extendBodyBehindAppBar`): [usual], or lower when a tall [topInset] (the
+  /// opened iPhone Duo held upright) pushes the header past it.
+  static double contentTop({
+    required double topInset,
+    required double headerHeight,
+    required double usual,
+  }) => math.max(usual, topInset + headerHeight + headerContentGap);
+
   static List<DeviceOrientation> orientationsForShortestSide(
     double shortestSide,
   ) {
